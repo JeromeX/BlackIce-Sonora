@@ -1,6 +1,8 @@
 BlackIce Sonora — Protected Edition
 Copyright © 2026 Malte Speck. All rights reserved. / Alle Rechte vorbehalten.
 
-Proprietary software. No general open-source license is granted. Use of a licensed copy is permitted on the server identified by the license, subject to the license owner's authorization. Unauthorized copying, redistribution, sublicensing or commercial resale is not permitted, except where mandatory law allows it. Mandatory statutory rights are unaffected. Third-party components, dependencies, media and metadata retain their respective licenses and rights.
+Proprietary software. No general open-source license is granted. Use of a licensed copy is permitted on the server identified by the license, subject to the license owner's authorization. Unauthorized copying, redistribution, sublicensing or commercial resale is not permitted, except where mandatory law allows it. Licenses are limited to one server-bound license per user and exclusively private, non-commercial use. Business and any other commercial use are prohibited. License sharing and transfer to third parties are prohibited, subject to mandatory law. Mandatory statutory rights are unaffected.
+
+Ausschließlich private, nichtkommerzielle Nutzung. Maximal eine servergebundene Lizenz pro Benutzer. Gewerbliche und sonstige kommerzielle Nutzung sowie Lizenzweitergabe an Dritte sind untersagt, soweit zwingendes Recht nicht entgegensteht. Zwingende gesetzliche Rechte bleiben unberührt. Third-party components, dependencies, media and metadata retain their respective licenses and rights.
 
 This notice is a basic proprietary distribution notice, not a legally reviewed EULA. Separate license terms may be agreed with the owner.

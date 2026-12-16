@@ -49,6 +49,12 @@ BlackIce Sonora ist ein selbst gehosteter Musikserver für die persönliche Musi
 | 🎨 | Oberfläche | Deutsch/Englisch, responsive Darstellung, Themes, gespeicherte Einstellungen |
 | 🔐 | Schutz | Offline-Lizenz, digitale Signaturen, Integritätsprüfung, HTTPS |
 
+## Video-Demonstration
+
+[![BlackIce Sonora – Video-Demonstration](https://img.youtube.com/vi/w-nq0OkvJHQ/hqdefault.jpg)](https://www.youtube.com/watch?v=w-nq0OkvJHQ)
+
+**[Produktvideo auf YouTube ansehen](https://www.youtube.com/watch?v=w-nq0OkvJHQ)** · Englische Untertitel verfügbar.
+
 ## Screenshots
 
 ### Alben

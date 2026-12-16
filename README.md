@@ -1,10 +1,26 @@
-# BlackIce Sonora | 10.0.1
+<div align="center">
 
-**Hybrid Protected Edition**
+# BlackIce Sonora
+
+### Your music. Your server. Your control.
+
+**10.0.1 · Hybrid Protected Edition · Closed Source**
+
+Developed by **Malte Speck**
+
+![Go](https://img.shields.io/badge/Go-1.23.2-00ADD8?logo=go&logoColor=white)
+![PHP](https://img.shields.io/badge/PHP-Hybrid-777BB4?logo=php&logoColor=white)
+![Linux](https://img.shields.io/badge/Linux-amd64-FCC624?logo=linux&logoColor=black)
+![SQLite](https://img.shields.io/badge/SQLite-supported-003B57?logo=sqlite)
+![MariaDB](https://img.shields.io/badge/MariaDB-supported-003545?logo=mariadb)
+![License](https://img.shields.io/badge/License-Closed%20Source-263244)
+![Version](https://img.shields.io/badge/Version-10.0.1-0891b2)
 
 **English** · [Deutsch](README.de.md)
 
-![Version](https://img.shields.io/badge/version-10.0.1-0891b2) ![Platform](https://img.shields.io/badge/platform-Linux%20amd64-334155) ![License](https://img.shields.io/badge/license-proprietary-64748b)
+[Features](#features) · [Technology](#technology-and-architecture) · [Requirements](#system-requirements) · [Installation](#installation)
+
+</div>
 
 ## Your music. Your server.
 
@@ -14,16 +30,20 @@ BlackIce Sonora is a self-hosted music server for personal music collections. It
 
 ## Features
 
-| Area | Description |
-| --- | --- |
-| Music library | Albums, artists, tracks, search, filters and favorites |
-| Album views | Grid, list, folders, Orbit and cover flow |
-| Web player | Playback queue, playlists, shuffle, repeat, volume and seeking |
-| Streaming | Subsonic-compatible API for compatible clients; MP3 and FLAC covered by integration tests |
-| Scanner | Incremental indexing, live progress, cancellation and resumption; native Go metadata and artwork processing |
-| Administration | User management, music import, sources, artwork and metadata editing |
-| Database | SQLite or MariaDB; encrypted library data |
-| Interface | German and English, responsive layouts and multiple color themes |
+| | Area | Capabilities |
+| :--: | :-- | :-- |
+| 🎵 | Music library | Albums, artists, tracks, search, filters, favorites |
+| 💿 | Album views | Grid, list, folder hierarchy, Orbit, cover flow |
+| 🎧 | Web player | Queue, playlists, shuffle, repeat, volume, seeking |
+| 📱 | Streaming | Subsonic-compatible API; MP3 and FLAC integration-tested |
+| 🔎 | Native scanner | Incremental indexing, live counters, cancellation, resumption |
+| 🏷️ | Metadata | FFprobe analysis, manual library metadata editing |
+| 🖼️ | Artwork | Native extraction, artwork fingerprints, uploads and manual overrides |
+| 📁 | Music sources | Multiple sources, import, relative folder navigation |
+| 👥 | Administration | User management, roles, setup, database reset |
+| 🗄️ | Storage | SQLite or MariaDB, encrypted library records |
+| 🎨 | Interface | German/English, responsive design, themes, saved preferences |
+| 🔐 | Protection | Offline licensing, digital signatures, integrity verification, HTTPS |
 
 ## Screenshots
 
@@ -35,9 +55,56 @@ BlackIce Sonora is a self-hosted music server for personal music collections. It
 
 *Screenshots of the actual 10.0.1 frontend captured in Chromium with fictional music data and sample artwork; not a live server deployment.*
 
+## Technology and architecture
+
+**Go is the native core; PHP remains the active web and compatibility layer.** The distribution includes three compiled, stripped Linux amd64 executables built with Go 1.23.2.
+
+| Technology | Purpose |
+| --- | --- |
+| **Go 1.23.2** | Native licensing/integrity, media validation, metadata, artwork, database access, authentication and sessions |
+| **Apache 2 / PHP** | Active HTTPS entry point, APIs, setup, worker orchestration and online jobs |
+| **HTML / CSS / JavaScript** | Browser player, responsive interface and visualizations |
+| **SQLite / MariaDB** | Library storage, native access and reset |
+| **libsodium / libcrypt / OpenSSL** | Authenticated encryption, password verification and cryptographic infrastructure |
+| **FFmpeg / FFprobe / Chromaprint** | Media analysis, artwork processing and audio fingerprinting tools |
+| **systemd** | Background worker, timers and integrity checks |
+
+```mermaid
+flowchart TD
+    A["Web browser · HTML/CSS/JS"] --> B["Apache · HTTPS :8443"]
+    S["Subsonic clients"] --> B
+    B --> C["PHP · Web API and orchestration"]
+    W["systemd · Worker"] --> C
+    C --> G["Go · Native Guard"]
+    C --> D["Go · Native State"]
+    G --> F["FFmpeg / FFprobe · Media"]
+    D --> E["libsodium · Encryption"]
+    E --> Q["SQLite"]
+    E --> M["MariaDB"]
+    P["Go HTTP Gateway · experimental"] -. optional .-> D
+```
+
+The native Go gateway is disabled by default. Apache/PHP remains the active entry point. Go does not need to be installed on the target server.
+
+## System requirements
+
+| Component | Requirement |
+| --- | --- |
+| Operating system | Debian/Ubuntu with APT and systemd; exact release matrix not yet validated |
+| Architecture | x86-64 / amd64; no ARM package |
+| RAM | Recommended: 2 GB for initial testing, 4 GB+ for larger libraries (not benchmarked) |
+| Storage | Space for music, database, artwork and backups; SSD recommended |
+| Access | Root/sudo, PHP CLI with OpenSSL and proc_open, www-data group |
+| Network | Available TCP port 8443, access to APT repositories |
+| Database | SQLite or MariaDB; MariaDB server is a package dependency |
+| Browser | HTML5 audio; Chromium tested, Edge validation pending |
+| License | Valid server-bound license issued by Malte Speck |
+
+Package dependencies include Apache, PHP, MariaDB, SQLite libraries, libsodium, libcrypt, FFmpeg, Chromaprint, OpenSSL, util-linux, systemd, Python 3 and curl.
+
 ## Installation
 
-**Requirements:** Debian/Ubuntu, Linux AMD64 (x86-64), root access, systemd, APT package access, a valid server-bound license and available HTTPS port 8443. Apache, PHP, MariaDB and FFmpeg are package dependencies; a separate Go installation is not required.
+> **Release notice:** The bundled protection documentation requires owner-controlled signing keys and a rebuild before public distribution. Malte Speck must confirm key ownership and release readiness before publishing the installation package.
 
 1. Download `BlackIce-Sonora-10.0.1-Protected-Distribution.zip` from [Releases](../../releases) and transfer it to your server.
 2. Check and extract the ZIP file:
@@ -52,7 +119,7 @@ unzip BlackIce-Sonora-10.0.1-Protected-Distribution.zip
 cd BlackIce-Sonora-10.0.1
 ```
 
-3. Obtain the server fingerprint and request a license from the publisher. Do not post the fingerprint publicly.
+3. Obtain the server fingerprint and request a license from Malte Speck. Do not post the fingerprint publicly.
 
 ```bash
 bash fingerprint.sh
@@ -91,7 +158,7 @@ journalctl -u blackice-sonora-worker.service -n 50 --no-pager
 blackice-sonora-security verify
 ```
 
-## Architecture and security
+## Closed source and security
 
 The production architecture combines Apache/PHP with compiled Go core components. Digital package signatures, server-bound licensing, integrity verification, HTTPS and encrypted library data provide protection. The music files themselves are not encrypted by these measures. PHP and browser code are minified, not encrypted; compiled programs are not inherently immune to reverse engineering.
 
@@ -104,3 +171,13 @@ The production architecture combines Apache/PHP with compiled Go core components
 Report issues through [GitHub Issues](../../issues). Include the version, operating system and sanitized error messages; never publish license files, keys, setup links or credentials.
 
 **Proprietary software – all rights reserved.** This repository provides documentation and distribution, not the development source code. See the [copyright notice](COPYRIGHT-PROPRIETARY.txt). Third-party components retain their respective licenses.
+
+---
+
+<div align="center">
+
+**BlackIce Sonora · © 2026 Malte Speck · All rights reserved**
+
+**Closed Source · Proprietary Software**
+
+</div>

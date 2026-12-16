@@ -121,7 +121,7 @@ unzip BlackIce-Sonora-10.0.1-Protected-Distribution.zip
 cd BlackIce-Sonora-10.0.1
 ```
 
-3. Obtain the server fingerprint and request a license from Malte Speck. Do not post the fingerprint publicly.
+3. Obtain the server fingerprint and request a license from Malte Speck by emailing [support@meerheimatliebe.de](mailto:support@meerheimatliebe.de?subject=BlackIce%20Sonora%20License%20Request). Share the fingerprint privately only.
 
 ```bash
 bash fingerprint.sh

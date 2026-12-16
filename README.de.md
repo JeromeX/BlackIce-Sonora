@@ -8,6 +8,8 @@
 
 **10.0.1 · Hybrid Protected Edition · Closed Source**
 
+**Nur private Nutzung · Eine Lizenz pro Benutzer**
+
 Entwickelt von **Malte Speck**
 
 ![Go](https://img.shields.io/badge/Go-1.23.2-00ADD8?logo=go&logoColor=white)
@@ -169,6 +171,10 @@ Die produktive Architektur verbindet Apache/PHP mit kompilierten Go-Kernkomponen
 10.0.1 ist ein Hybrid-Wartungsrelease, keine abschließend produktiv zertifizierte Version. Paket-, Lizenz-, Integritäts-, SQLite-, Scanner- und Gateway-Integrationstests sind dokumentiert. Live-MariaDB, installierter Apache/systemd und Microsoft Edge wurden nicht abschließend geprüft. Das Go-Gateway ist experimentell und standardmäßig deaktiviert. Siehe [Testbericht](docs/TEST-RESULTS-PROTECTED.txt) und [Release-Hinweise](docs/DISTRIBUTION.md).
 
 ## Support und Lizenz
+
+> **Lizenzbedingungen: Ausschließlich private Nutzung.** Maximal eine servergebundene Lizenz pro Benutzer. Gewerbliche und sonstige kommerzielle Nutzung sowie die Weitergabe der Lizenz an Dritte sind untersagt, vorbehaltlich zwingender gesetzlicher Rechte.
+
+**[Lizenzanfrage – Vorlage](LICENSE-REQUEST.md#deutsch)** · [Lizenz per E-Mail anfordern](mailto:support@meerheimatliebe.de?subject=BlackIce%20Sonora%20-%20Lizenzanfrage)
 
 **Lizenz anfordern:** [support@meerheimatliebe.de](mailto:support@meerheimatliebe.de?subject=BlackIce%20Sonora%20License%20Request) – bitte den Server-Fingerabdruck privat mitsenden.
 

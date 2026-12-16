@@ -1,5 +1,7 @@
 <div align="center">
 
+<img src="docs/brand.webp" alt="BlackIce Sonora Logo" width="210" />
+
 # BlackIce Sonora
 
 ### Your music. Your server. Your control.

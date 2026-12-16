@@ -121,7 +121,7 @@ Package dependencies include Apache, PHP, MariaDB, SQLite libraries, libsodium, 
 
 ## Installation
 
-> **Release notice:** The bundled protection documentation requires owner-controlled signing keys and a rebuild before public distribution. Malte Speck must confirm key ownership and release readiness before publishing the installation package.
+> **Release notice:** The public distribution was rebuilt locally by the owner using newly generated release and license signing keys. The local build reported successful signature, license, tamper-resistance and www-data tests. Licenses signed with the previous key must be reissued; do not overwrite an existing installation without a backup and a migration plan. The release asset is to be uploaded by the owner.
 
 1. Download `BlackIce-Sonora-10.0.1-Protected-Distribution.zip` from [Releases](../../releases) and transfer it to your server.
 2. Check and extract the ZIP file:
@@ -131,7 +131,7 @@ sudo -i
 apt update
 apt install -y unzip php-cli openssl
 cd /root
-printf '%s  %s\n' '370d69535704361286d199b20f216fd3b464e1784e4129657e239fb4f44f4810' 'BlackIce-Sonora-10.0.1-Protected-Distribution.zip' | sha256sum -c -
+printf '%s  %s\n' 'd3afbcde3cd1a0833e64beae301b692bd11d8210feccfa0f04291c6b8ca0c175' 'BlackIce-Sonora-10.0.1-Protected-Distribution.zip' | sha256sum -c -
 unzip BlackIce-Sonora-10.0.1-Protected-Distribution.zip
 cd BlackIce-Sonora-10.0.1
 ```
@@ -150,7 +150,7 @@ openssl pkey -pubin -in release-public.pem -outform DER | sha256sum
 
 Expected SHA-256 fingerprint:
 
-`603c6ef3aed2e3bf228821b4d3be2f617ff71ff70d9a53aa4830f26ce89b3d5a`
+`75ffeedc1946077266e850d4b98af6a9dd3a009c87fb57b51feb33ac00696900`
 
 5. Place the license file at `/root/BlackIce-Sonora.license` and start installation.
 
@@ -167,7 +167,7 @@ Default music directory: `/srv/sonora/music`. Additional sources can be configur
 
 ## Updates and troubleshooting
 
-Before updating, back up the library, database (including a separate dump for MariaDB), `/etc/sonora`, encryption keys and music files. Install the new signed package using your existing license. A reset is not intended for routine updates.
+Before updating, back up the library, database (including a separate dump for MariaDB), `/etc/sonora`, encryption keys and music files. For this key rotation, obtain a replacement license and confirm the supported upgrade procedure with the publisher before installing. Existing licenses signed by the old key are not valid for the newly signed package. A reset is not intended for routine updates.
 
 ```bash
 systemctl status apache2 blackice-sonora-worker.timer blackice-sonora-worker.path

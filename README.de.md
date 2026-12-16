@@ -121,7 +121,7 @@ unzip BlackIce-Sonora-10.0.1-Protected-Distribution.zip
 cd BlackIce-Sonora-10.0.1
 ```
 
-3. Server-Fingerabdruck ermitteln und bei Malte Speck eine Lizenz anfordern. Den Fingerabdruck nicht öffentlich posten.
+3. Server-Fingerabdruck ermitteln und eine Lizenz bei Malte Speck per E-Mail an [support@meerheimatliebe.de](mailto:support@meerheimatliebe.de?subject=BlackIce%20Sonora%20License%20Request) anfordern. Den Fingerabdruck ausschließlich privat übermitteln.
 
 ```bash
 bash fingerprint.sh
@@ -169,6 +169,8 @@ Die produktive Architektur verbindet Apache/PHP mit kompilierten Go-Kernkomponen
 10.0.1 ist ein Hybrid-Wartungsrelease, keine abschließend produktiv zertifizierte Version. Paket-, Lizenz-, Integritäts-, SQLite-, Scanner- und Gateway-Integrationstests sind dokumentiert. Live-MariaDB, installierter Apache/systemd und Microsoft Edge wurden nicht abschließend geprüft. Das Go-Gateway ist experimentell und standardmäßig deaktiviert. Siehe [Testbericht](docs/TEST-RESULTS-PROTECTED.txt) und [Release-Hinweise](docs/DISTRIBUTION.md).
 
 ## Support und Lizenz
+
+**Lizenz anfordern:** [support@meerheimatliebe.de](mailto:support@meerheimatliebe.de?subject=BlackIce%20Sonora%20License%20Request) – bitte den Server-Fingerabdruck privat mitsenden.
 
 Fehler können über [GitHub Issues](../../issues) gemeldet werden. Bitte Version, Betriebssystem und anonymisierte Fehlermeldungen angeben; keine Lizenzdateien, Schlüssel, Setup-Links oder Zugangsdaten veröffentlichen.
 

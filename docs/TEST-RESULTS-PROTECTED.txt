@@ -4,4 +4,11 @@ PASS: native-scan-probe.py; native-scanner.py; native-reset.py; protection.py (l
 PASS: native-media.py including incremental82.py and scan-live.py on an extracted signed package with isolated worker guard bypass; protection verified separately. Real FFprobe reads, 30 initial reads, unchanged scan with zero re-probes, add/change/delete, cancellation and resumption, 90-track live scan, rebuild preserves manual metadata/favorites, unavailable root preserves index.
 PASS: native-state.py, native-auth.py, native-library.py, native-mariadb.py (offline failures only).
 PASS: Go TestGateway, TestNativeAuthRejectsMissingCredentials, TestNativeGatewayPackage/file, TestNativeGatewayPackage/sqlite, TestOnlinePolicy. Signed-package integration includes Web audio, MP3/FLAC Subsonic streaming, byte ranges, uploads, SQLite initialization, PHP session compatibility and setup claim replay rejection. Gateway is not enabled by default.
-NOT TESTED: live MariaDB, installed Apache/systemd, Edge. No production deployment. PHP online jobs and scan orchestration retained. Full purge remains legacy. PHP files are minified, not encrypted. Existing license and release keys unchanged.
+NOT TESTED: live MariaDB, installed Apache/systemd, Edge. No production deployment. PHP online jobs and scan orchestration retained. Full purge remains legacy. PHP files are minified, not encrypted. The preceding tests refer to the earlier build, before key rotation.
+
+
+PUBLIC REBUILD (owner-reported local terminal output, 2026-12-16)
+PASS: DEB build; valid/missing/wrong-machine/expired/modified license tests; modified JS and manifest rejected; no private keys in DEB; JS symbols mangled.
+PASS: embedded trust anchors reject replacement keys, forged license and manifest; symlink and native binary tampering rejected.
+PASS: native RSA-4096 signature, files, offline license; native guard, state executable and PHP bridge under www-data; ZIP checksum verification.
+Release and license keys rotated. Earlier licenses must be reissued. New ZIP not independently inspected here; other integration tests above were not rerun in the reported terminal output.

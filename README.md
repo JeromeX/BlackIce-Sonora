@@ -8,6 +8,8 @@
 
 **10.0.1 · Hybrid Protected Edition · Closed Source**
 
+**Private use only · One license per user**
+
 Developed by **Malte Speck**
 
 ![Go](https://img.shields.io/badge/Go-1.23.2-00ADD8?logo=go&logoColor=white)
@@ -169,6 +171,10 @@ The production architecture combines Apache/PHP with compiled Go core components
 10.0.1 is a hybrid maintenance release, not a fully production-certified version. Package, license, integrity, SQLite, scanner and gateway integration tests are documented. Live MariaDB, installed Apache/systemd and Microsoft Edge have not been fully validated. The Go gateway is experimental and disabled by default. See the [test report](docs/TEST-RESULTS-PROTECTED.txt) and [release notes](docs/DISTRIBUTION.md).
 
 ## Support and licensing
+
+> **License terms: Private use only.** Maximum of one server-bound license per user. Business and other commercial use, as well as sharing the license with third parties, are prohibited, subject to mandatory statutory rights.
+
+**[License request template](LICENSE-REQUEST.md#english)** · [Request a license by email](mailto:support@meerheimatliebe.de?subject=BlackIce%20Sonora%20-%20License%20Request)
 
 Report issues through [GitHub Issues](../../issues). Include the version, operating system and sanitized error messages; never publish license files, keys, setup links or credentials.
 

@@ -121,7 +121,7 @@ Die Paketabhängigkeiten umfassen Apache, PHP, MariaDB, SQLite-Bibliotheken, lib
 
 ## Installation
 
-> **Freigabehinweis:** Die mitgelieferte ältere Schutzdokumentation verlangt vor öffentlicher Distribution inhaberkontrollierte Signaturschlüssel und einen neuen Build. Die Schlüsselfreigabe durch Malte Speck muss vor Veröffentlichung des Installationspakets geklärt sein.
+> **Freigabehinweis:** Die öffentliche Distribution wurde lokal vom Entwickler mit neu erzeugten Release- und Lizenzsignaturschlüsseln gebaut. Der lokale Build meldete erfolgreiche Signatur-, Lizenz-, Manipulations- und www-data-Tests. Alte Lizenzen müssen neu ausgestellt werden. Bestehende Installationen nicht ohne Backup und geklärten Migrationsablauf überschreiben. Das Release-Paket wird vom Entwickler hochgeladen.
 
 1. Unter [Releases](../../releases) das Archiv `BlackIce-Sonora-10.0.1-Protected-Distribution.zip` herunterladen und auf den Server übertragen.
 2. Die ZIP-Datei prüfen und entpacken:
@@ -131,7 +131,7 @@ sudo -i
 apt update
 apt install -y unzip php-cli openssl
 cd /root
-printf '%s  %s\n' '370d69535704361286d199b20f216fd3b464e1784e4129657e239fb4f44f4810' 'BlackIce-Sonora-10.0.1-Protected-Distribution.zip' | sha256sum -c -
+printf '%s  %s\n' 'd3afbcde3cd1a0833e64beae301b692bd11d8210feccfa0f04291c6b8ca0c175' 'BlackIce-Sonora-10.0.1-Protected-Distribution.zip' | sha256sum -c -
 unzip BlackIce-Sonora-10.0.1-Protected-Distribution.zip
 cd BlackIce-Sonora-10.0.1
 ```
@@ -150,7 +150,7 @@ openssl pkey -pubin -in release-public.pem -outform DER | sha256sum
 
 Erwarteter SHA-256-Fingerabdruck:
 
-`603c6ef3aed2e3bf228821b4d3be2f617ff71ff70d9a53aa4830f26ce89b3d5a`
+`75ffeedc1946077266e850d4b98af6a9dd3a009c87fb57b51feb33ac00696900`
 
 5. Lizenzdatei unter `/root/BlackIce-Sonora.license` ablegen und die Installation starten.
 
@@ -167,7 +167,7 @@ Standard-Musikverzeichnis: `/srv/sonora/music`. Weitere Quellen können in der A
 
 ## Updates und Diagnose
 
-Vor jedem Update Bibliothek, Datenbank (bei MariaDB auch einen separaten Dump), `/etc/sonora`, Verschlüsselungsschlüssel und Musikdateien sichern. Das neue signierte Paket mit der bestehenden Lizenz installieren. Ein Reset ist für reguläre Updates nicht vorgesehen.
+Vor jedem Update Bibliothek, Datenbank (bei MariaDB auch einen separaten Dump), `/etc/sonora`, Verschlüsselungsschlüssel und Musikdateien sichern. Bei diesem Schlüsselwechsel vor der Installation eine neue Lizenz anfordern und den unterstützten Upgrade-Ablauf mit dem Entwickler klären. Mit dem alten Schlüssel signierte Lizenzen gelten nicht für das neue Paket. Ein Reset ist für reguläre Updates nicht vorgesehen.
 
 ```bash
 systemctl status apache2 blackice-sonora-worker.timer blackice-sonora-worker.path

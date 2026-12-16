@@ -30,7 +30,7 @@ Entwickelt von **Malte Speck**
 
 BlackIce Sonora ist ein selbst gehosteter Musikserver für die persönliche Musiksammlung. Er verbindet eine responsive Weboberfläche mit einem lokalen Musikarchiv, einem integrierten Audioplayer und einer Subsonic-kompatiblen API. Musikdateien und Bibliotheksdaten bleiben auf dem eigenen Server; für lokale Wiedergabe ist kein Cloud-Konto erforderlich.
 
-![Startseite](docs/screenshots/de-home.png)
+![Übersicht](docs/screenshots/overview.png)
 
 ## Funktionen
 
@@ -57,13 +57,20 @@ BlackIce Sonora ist ein selbst gehosteter Musikserver für die persönliche Musi
 
 ## Screenshots
 
+### Übersicht
+![Übersicht](docs/screenshots/overview.png)
+
 ### Alben
-![Albumübersicht](docs/screenshots/de-albums.png)
+![Alben](docs/screenshots/albums.png)
 
-### Album und Titelliste
-![Titelliste](docs/screenshots/de-album.png)
+### Titelliste
+![Titelliste](docs/screenshots/tracks.png)
 
-*Screenshots der tatsächlichen 10.0.1-Weboberfläche im Chromium-Testbrowser mit fiktiven Musikdaten und Beispielcovern; keine Live-Serveraufnahme.*
+### Administration
+![Administration](docs/screenshots/administration.png)
+
+### Wiedergabe
+![Wiedergabe](docs/screenshots/now-playing.png)
 
 ## Technologie und Architektur
 

@@ -30,7 +30,7 @@ Developed by **Malte Speck**
 
 BlackIce Sonora is a self-hosted music server for personal music collections. It combines a responsive web interface, a local music archive, an integrated audio player and a Subsonic-compatible API. Music files and library data stay on your own server; local playback does not require a cloud account.
 
-![Overview](docs/screenshots/overview.png)
+![Overview](screenshots/2026-12-16%2022_51_05-BlackIce%20Sonora%20und%204%20weitere%20Seiten%20-%20Pers%C3%B6nlich%20%E2%80%93%20Microsoft%E2%80%8B%20Edge.png)
 
 ## Features
 
@@ -58,19 +58,19 @@ BlackIce Sonora is a self-hosted music server for personal music collections. It
 ## Screenshots
 
 ### Overview
-![Overview](docs/screenshots/overview.png)
+![Overview](screenshots/2026-12-16%2022_51_05-BlackIce%20Sonora%20und%204%20weitere%20Seiten%20-%20Pers%C3%B6nlich%20%E2%80%93%20Microsoft%E2%80%8B%20Edge.png)
 
 ### Albums
-![Albums](docs/screenshots/albums.png)
+![Albums](screenshots/2026-12-16%2022_51_16-BlackIce%20Sonora%20und%204%20weitere%20Seiten%20-%20Pers%C3%B6nlich%20%E2%80%93%20Microsoft%E2%80%8B%20Edge.png)
 
 ### Tracks
-![Tracks](docs/screenshots/tracks.png)
+![Tracks](screenshots/2026-12-16%2022_51_28-BlackIce%20Sonora%20und%204%20weitere%20Seiten%20-%20Pers%C3%B6nlich%20%E2%80%93%20Microsoft%E2%80%8B%20Edge.png)
 
 ### Administration
-![Administration](docs/screenshots/administration.png)
+![Administration](screenshots/2026-12-16%2022_51_39-BlackIce%20Sonora%20und%204%20weitere%20Seiten%20-%20Pers%C3%B6nlich%20%E2%80%93%20Microsoft%E2%80%8B%20Edge.png)
 
 ### Now playing
-![Now playing](docs/screenshots/now-playing.png)
+![Now playing](screenshots/2026-12-16%2022_52_03-BlackIce%20Sonora%20und%204%20weitere%20Seiten%20-%20Pers%C3%B6nlich%20%E2%80%93%20Microsoft%E2%80%8B%20Edge.png)
 
 ## Technology and architecture
 

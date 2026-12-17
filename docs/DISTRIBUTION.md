@@ -14,7 +14,7 @@ Back up the library, encryption key, configuration, and music. Independently con
 
 ## Universal Docker Edition (AMD64 and ARM64)
 
-Public GHCR multiarch tag: `ghcr.io/jeromex/blackice-sonora:10.0.1-docker`. The Docker distribution uses its own signing keys and an integrated shared offline license for private, non-commercial use. The DEB checksum and signing-key fingerprint above apply only to the standalone DEB distribution. No individual Docker license request is required. The publisher reported successful builds and manifest creation for both architectures. Final end-to-end Docker validation remains undocumented. See the [bilingual Docker installation guide](DOCKER.md).
+Public GHCR multiarch tag: `ghcr.io/jeromex/blackice-sonora:10.0.1-docker`. The Docker distribution uses its own signing keys and an integrated shared offline license for private, non-commercial use. The DEB checksum and signing-key fingerprint above apply only to the standalone DEB distribution. No individual Docker license request is required. The publisher reported successful builds and manifest creation for both architectures. ARM64: Public Online installation, signature/license verification, SQLite setup, web login and library scan of four MP3/FLAC files in two albums succeeded (0 scan errors after restoring the music mount). Playback, AMD64 end-to-end testing and live MariaDB validation remain pending. See the [bilingual Docker installation guide](DOCKER.md).
 
 Published Docker Online installer: [BLACKICE-SONORA-Docker-10.0.1-Online.zip](https://github.com/JeromeX/BlackIce-Sonora/releases/download/v10.0.1/BLACKICE-SONORA-Docker-10.0.1-Online.zip)
 

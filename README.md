@@ -8,13 +8,14 @@
 
 **10.0.1 · Hybrid Protected Edition · Closed Source**
 
-**Private use only · One license per user**
+**Private use only · Individual DEB license · Universal Docker license**
 
 Developed by **Malte Speck**
 
 ![Go](https://img.shields.io/badge/Go-1.23.2-00ADD8?logo=go&logoColor=white)
 ![PHP](https://img.shields.io/badge/PHP-Hybrid-777BB4?logo=php&logoColor=white)
-![Linux](https://img.shields.io/badge/Linux-amd64-FCC624?logo=linux&logoColor=black)
+![Linux](https://img.shields.io/badge/Linux-amd64%20%2F%20arm64-FCC624?logo=linux&logoColor=black)
+[![Docker](https://img.shields.io/badge/Docker-AMD64%20%2F%20ARM64-2496ED?logo=docker&logoColor=white)](https://github.com/users/JeromeX/packages/container/package/blackice-sonora)
 ![SQLite](https://img.shields.io/badge/SQLite-supported-003B57?logo=sqlite)
 ![MariaDB](https://img.shields.io/badge/MariaDB-supported-003545?logo=mariadb)
 ![License](https://img.shields.io/badge/License-Closed%20Source-263244)
@@ -22,7 +23,7 @@ Developed by **Malte Speck**
 
 **English** · [Deutsch](README.de.md)
 
-[Features](#features) · [Technology](#technology-and-architecture) · [Requirements](#system-requirements) · [Installation](#installation)
+[Features](#features) · [Technology](#technology-and-architecture) · [Requirements](#system-requirements) · [Installation](#installation) · [Docker](docs/DOCKER.md#english)
 
 </div>
 
@@ -31,6 +32,21 @@ Developed by **Malte Speck**
 BlackIce Sonora is a self-hosted music server for personal music collections. It combines a responsive web interface, a local music archive, an integrated audio player and a Subsonic-compatible API. Music files and library data stay on your own server; local playback does not require a cloud account.
 
 ![Overview](screenshots/2026-12-16%2022_51_05-BlackIce%20Sonora%20und%204%20weitere%20Seiten%20-%20Pers%C3%B6nlich%20%E2%80%93%20Microsoft%E2%80%8B%20Edge.png)
+
+## Universal Docker Edition
+
+**Now public on GitHub Container Registry: Linux AMD64 and ARM64.**
+
+- One multiarch image, automatic architecture selection.
+- Integrated universal license for private, non-commercial use; no license request.
+- Prebuilt images, no local build.
+- Persistent storage, HTTPS and a one-time setup link via the installer.
+
+    docker pull ghcr.io/jeromex/blackice-sonora:10.0.1-docker
+
+**[Docker installation guide](docs/DOCKER.md#english)** · [GHCR package](https://github.com/users/JeromeX/packages/container/package/blackice-sonora) · [Release downloads](../../releases/tag/v10.0.1)
+
+Pulling alone does not configure a container. Installation ZIP files are provided separately as release assets.
 
 ## Features
 
@@ -74,7 +90,7 @@ BlackIce Sonora is a self-hosted music server for personal music collections. It
 
 ## Technology and architecture
 
-**Go is the native core; PHP remains the active web and compatibility layer.** The distribution includes three compiled, stripped Linux amd64 executables built with Go 1.23.2.
+**Go is the native core; PHP remains the active web and compatibility layer.** The DEB distribution includes three compiled, stripped Linux amd64 executables built with Go 1.23.2. The Docker edition provides native executables for AMD64 and ARM64.
 
 | Technology | Purpose |
 | --- | --- |
@@ -105,10 +121,12 @@ The native Go gateway is disabled by default. Apache/PHP remains the active entr
 
 ## System requirements
 
+The following table applies to the standalone DEB installation. Docker requirements: [Docker guide](docs/DOCKER.md#requirements).
+
 | Component | Requirement |
 | --- | --- |
 | Operating system | Debian/Ubuntu with APT and systemd; exact release matrix not yet validated |
-| Architecture | x86-64 / amd64; no ARM package |
+| Architecture | DEB: x86-64 / amd64; Docker: amd64 and arm64 |
 | RAM | Recommended: 2 GB for initial testing, 4 GB+ for larger libraries (not benchmarked) |
 | Storage | Space for music, database, artwork and backups; SSD recommended |
 | Access | Root/sudo, PHP CLI with OpenSSL and proc_open, www-data group |
@@ -121,7 +139,13 @@ Package dependencies include Apache, PHP, MariaDB, SQLite libraries, libsodium, 
 
 ## Installation
 
-> **Release notice:** The public distribution was rebuilt locally by the owner using newly generated release and license signing keys. The local build reported successful signature, license, tamper-resistance and www-data tests. Licenses signed with the previous key must be reissued; do not overwrite an existing installation without a backup and a migration plan. The release asset is to be uploaded by the owner.
+### Docker (AMD64 / ARM64)
+
+[Docker installation guide](docs/DOCKER.md#english) — embedded universal license, no separate license request.
+
+### DEB (AMD64)
+
+> **Release notice:** The public distribution was rebuilt locally by the owner using newly generated release and license signing keys. The local build reported successful signature, license, tamper-resistance and www-data tests. Licenses signed with the previous key must be reissued; do not overwrite an existing installation without a backup and a migration plan. The DEB release is published.
 
 1. Download `BlackIce-Sonora-10.0.1-Protected-Distribution.zip` from [Releases](../../releases) and transfer it to your server.
 2. Check and extract the ZIP file:
@@ -167,6 +191,8 @@ Default music directory: `/srv/sonora/music`. Additional sources can be configur
 
 ## Updates and troubleshooting
 
+For Docker, see the [Docker guide](docs/DOCKER.md#administration-installation-directory). The following commands apply to DEB.
+
 Before updating, back up the library, database (including a separate dump for MariaDB), `/etc/sonora`, encryption keys and music files. For this key rotation, obtain a replacement license and confirm the supported upgrade procedure with the publisher before installing. Existing licenses signed by the old key are not valid for the newly signed package. A reset is not intended for routine updates.
 
 ```bash
@@ -177,17 +203,19 @@ blackice-sonora-security verify
 
 ## Closed source and security
 
-The production architecture combines Apache/PHP with compiled Go core components. Digital package signatures, server-bound licensing, integrity verification, HTTPS and encrypted library data provide protection. The music files themselves are not encrypted by these measures. PHP and browser code are minified, not encrypted; compiled programs are not inherently immune to reverse engineering.
+The production architecture combines Apache/PHP with compiled Go core components. Digital package signatures, license verification (server-bound for DEB, shared for Docker), integrity verification, HTTPS and encrypted library data provide protection. The music files themselves are not encrypted by these measures. PHP and browser code are minified, not encrypted; compiled programs are not inherently immune to reverse engineering.
 
 ## Release status
+
+The Docker images are public; the publisher reported successful builds and a multiarch manifest. Complete end-to-end testing of the final Docker images is not yet documented. An earlier ARM64 universal preview passed license, integrity and HTTPS smoke checks. See the [Docker guide](docs/DOCKER.md#release-status--freigabestatus).
 
 10.0.1 is a hybrid maintenance release, not a fully production-certified version. Package, license, integrity, SQLite, scanner and gateway integration tests are documented. Live MariaDB, installed Apache/systemd and Microsoft Edge have not been fully validated. The Go gateway is experimental and disabled by default. See the [test report](docs/TEST-RESULTS-PROTECTED.txt) and [release notes](docs/DISTRIBUTION.md).
 
 ## Support and licensing
 
-> **License terms: Private use only.** Maximum of one server-bound license per user. Business and other commercial use, as well as sharing the license with third parties, are prohibited, subject to mandatory statutory rights.
+> **License terms: Private, non-commercial use only.** DEB: one server-bound license per user, no license sharing. Docker: integrated public universal license, no individual license request or technical server binding. No commercial use; mandatory statutory rights remain unaffected.
 
-**[License request template](LICENSE-REQUEST.md#english)** · [Request a license by email](mailto:support@meerheimatliebe.de?subject=BlackIce%20Sonora%20-%20License%20Request)
+**DEB only:** **[License request template](LICENSE-REQUEST.md#english)** · [Request a license by email](mailto:support@meerheimatliebe.de?subject=BlackIce%20Sonora%20-%20License%20Request)
 
 Report issues through [GitHub Issues](../../issues). Include the version, operating system and sanitized error messages; never publish license files, keys, setup links or credentials.
 

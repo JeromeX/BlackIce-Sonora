@@ -18,24 +18,10 @@ Linux AMD64 oder ARM64, laufende Docker Engine, Docker Compose v2 mit `--wait-ti
 
 ### Download und Installation
 
-Zwei Distributionswege sind vorgesehen. Die ZIP-Dateien werden separat vom Entwickler als Release-Assets bereitgestellt:
+Den veröffentlichten [Online-Installer](https://github.com/JeromeX/BlackIce-Sonora/releases/download/v10.0.1/BLACKICE-SONORA-Docker-10.0.1-Online.zip) und die [SHA256-Datei](https://github.com/JeromeX/BlackIce-Sonora/releases/download/v10.0.1/BLACKICE-SONORA-Docker-10.0.1-Online.zip.sha256) herunterladen. Internetzugang ist erforderlich. Im Download-Verzeichnis ausführen:
 
-- `BLACKICE-SONORA-Docker-10.0.1-Final.zip`: kleiner Installer für das öffentliche GHCR-Multiarch-Image; Internet erforderlich.
-- `BLACKICE-SONORA-Docker-10.0.1-Universal.zip`: enthält beide fertigen Image-Archive und den Installer; kein GHCR-Download für Sonora nötig.
-
-Nach dem Hochladen die gewünschte ZIP und ihre SHA256-Datei unter [Releases](https://github.com/JeromeX/BlackIce-Sonora/releases/tag/v10.0.1) herunterladen. Im Download-Verzeichnis eine der beiden Varianten ausführen:
-
-**GHCR:**
-
-    sha256sum -c BLACKICE-SONORA-Docker-10.0.1-Final.zip.sha256
-    unzip BLACKICE-SONORA-Docker-10.0.1-Final.zip
-    cd BLACKICE-SONORA-Docker
-    sudo bash install.sh
-
-**Universal (alternativ):**
-
-    sha256sum -c BLACKICE-SONORA-Docker-10.0.1-Universal.zip.sha256
-    unzip BLACKICE-SONORA-Docker-10.0.1-Universal.zip
+    printf '%s  %s\n' '5f400d5e71495f1f50ea3742391f63ea11202659e9de953937a2fa108a70ca46' 'BLACKICE-SONORA-Docker-10.0.1-Online.zip' | sha256sum -c -
+    unzip BLACKICE-SONORA-Docker-10.0.1-Online.zip
     cd BLACKICE-SONORA-Docker
     sudo bash install.sh
 
@@ -54,7 +40,7 @@ Die CA nur auf vertrauenswürdigen Geräten nach Prüfung importieren. Bei Fehle
     sudo docker compose ps
     sudo docker compose logs --tail 100 sonora
 
-Stoppen: `sudo bash install.sh stop`. Vor Updates Konfigurations- und Datenvolumes, Musikdateien, `.env` und `.private` sichern. Eine neue ZIP desselben Typs verwenden und `sudo bash install.sh update` ausführen; keine Volumes löschen. MariaDB ist optional und benötigt ein zusätzliches Image und einen separaten Funktionstest.
+Stoppen: `sudo bash install.sh stop`. Vor Updates Konfigurations- und Datenvolumes, Musikdateien, `.env` und `.private` sichern. Eine neue Online-ZIP verwenden und `sudo bash install.sh update` ausführen; keine Volumes löschen. MariaDB ist optional und benötigt ein zusätzliches Image und einen separaten Funktionstest.
 
 ### Registry direkt prüfen
 
@@ -71,24 +57,10 @@ Linux AMD64 or ARM64, running Docker Engine, Docker Compose v2 supporting `--wai
 
 ### Download and installation
 
-Two distribution methods are planned as separate release assets:
+Download the published [Online installer](https://github.com/JeromeX/BlackIce-Sonora/releases/download/v10.0.1/BLACKICE-SONORA-Docker-10.0.1-Online.zip) and [SHA256 file](https://github.com/JeromeX/BlackIce-Sonora/releases/download/v10.0.1/BLACKICE-SONORA-Docker-10.0.1-Online.zip.sha256). Internet access is required. Run from the download directory:
 
-- `BLACKICE-SONORA-Docker-10.0.1-Final.zip`: small installer for the public GHCR multiarch image; internet required.
-- `BLACKICE-SONORA-Docker-10.0.1-Universal.zip`: includes both prebuilt image archives and the installer; no Sonora registry download required.
-
-Once the publisher attaches the files, download the chosen ZIP and matching SHA256 file from [Releases](https://github.com/JeromeX/BlackIce-Sonora/releases/tag/v10.0.1). Run one of the following from the download directory:
-
-**GHCR:**
-
-    sha256sum -c BLACKICE-SONORA-Docker-10.0.1-Final.zip.sha256
-    unzip BLACKICE-SONORA-Docker-10.0.1-Final.zip
-    cd BLACKICE-SONORA-Docker
-    sudo bash install.sh
-
-**Universal (alternative):**
-
-    sha256sum -c BLACKICE-SONORA-Docker-10.0.1-Universal.zip.sha256
-    unzip BLACKICE-SONORA-Docker-10.0.1-Universal.zip
+    printf '%s  %s\n' '5f400d5e71495f1f50ea3742391f63ea11202659e9de953937a2fa108a70ca46' 'BLACKICE-SONORA-Docker-10.0.1-Online.zip' | sha256sum -c -
+    unzip BLACKICE-SONORA-Docker-10.0.1-Online.zip
     cd BLACKICE-SONORA-Docker
     sudo bash install.sh
 
@@ -107,7 +79,7 @@ Verify the CA before trusting it on your client. For troubleshooting:
     sudo docker compose ps
     sudo docker compose logs --tail 100 sonora
 
-Stop with `sudo bash install.sh stop`. Back up configuration/data volumes, music, `.env` and `.private` before updating. Use the same distribution type and run `sudo bash install.sh update`. Do not delete volumes. Optional MariaDB requires an additional image and separate functional validation.
+Stop with `sudo bash install.sh stop`. Back up configuration/data volumes, music, `.env` and `.private` before updating. Use the new Online ZIP and run `sudo bash install.sh update`. Do not delete volumes. Optional MariaDB requires an additional image and separate functional validation.
 
 ### Registry verification
 

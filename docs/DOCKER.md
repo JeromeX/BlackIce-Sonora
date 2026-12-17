@@ -1,10 +1,11 @@
 # BlackIce Sonora 10.0.1 — Universal Docker Edition
 
-[Deutsch](#deutsch) · [English](#english) · [GitHub Container Registry](https://github.com/users/JeromeX/packages/container/package/blackice-sonora) · [Release v10.0.1](https://github.com/JeromeX/BlackIce-Sonora/releases/tag/v10.0.1)
+[Deutsch](#deutsch) · [English](#english) · [Docker Hub](https://hub.docker.com/r/meerheimatliebe/blackice-sonora) · [GitHub Container Registry](https://github.com/users/JeromeX/packages/container/package/blackice-sonora) · [Release v10.0.1](https://github.com/JeromeX/BlackIce-Sonora/releases/tag/v10.0.1)
 
 | | |
 | --- | --- |
-| Registry | `ghcr.io/jeromex/blackice-sonora:10.0.1-docker` |
+| GHCR | `ghcr.io/jeromex/blackice-sonora:10.0.1-docker` |
+| Docker Hub | `meerheimatliebe/blackice-sonora:10.0.1` / `latest` |
 | Platforms | `linux/amd64`, `linux/arm64` |
 | Container | `BLACKICE-SONORA` |
 | HTTPS | TCP 8443 |
@@ -57,7 +58,16 @@ Die CA nur auf vertrauenswürdigen Geräten nach Prüfung importieren. Bei Fehle
     sudo docker compose ps
     sudo docker compose logs --tail 100 sonora
 
-Stoppen: `sudo bash install.sh stop`. Vor Updates Konfigurations- und Datenvolumes, Musikdateien, `.env` und `.private` sichern. Eine neue Online-ZIP verwenden und `sudo bash install.sh update` ausführen; keine Volumes löschen. MariaDB ist optional und benötigt ein zusätzliches Image und einen separaten Funktionstest.
+Stoppen: `sudo bash install.sh stop`. Vor Updates Konfigurations- und Datenvolumes, Musikdateien, `.env` und `.private` sichern. Eine neue Online-ZIP verwenden und `sudo bash install.sh update` ausführen; keine Volumes löschen. MariaDB ist optional und benötigt ein zusätzliches Image. Der Entwickler meldete erfolgreiche MariaDB-Tests.
+
+### Docker Hub
+
+[Öffentliches Docker-Hub-Repository](https://hub.docker.com/r/meerheimatliebe/blackice-sonora). Beide Architekturen werden automatisch ausgewählt. Für reproduzierbare Installationen den Versionstag verwenden; `latest` kann sich ändern.
+
+    docker pull meerheimatliebe/blackice-sonora:10.0.1
+    docker pull meerheimatliebe/blackice-sonora:latest
+
+Der veröffentlichte Online-Installer verwendet weiterhin GHCR. Ein Pull von Docker Hub allein ersetzt weder die Compose-Konfiguration noch die Ersteinrichtung.
 
 ### Registry direkt prüfen
 
@@ -113,7 +123,16 @@ Verify the CA before trusting it on your client. For troubleshooting:
     sudo docker compose ps
     sudo docker compose logs --tail 100 sonora
 
-Stop with `sudo bash install.sh stop`. Back up configuration/data volumes, music, `.env` and `.private` before updating. Use the new Online ZIP and run `sudo bash install.sh update`. Do not delete volumes. Optional MariaDB requires an additional image and separate functional validation.
+Stop with `sudo bash install.sh stop`. Back up configuration/data volumes, music, `.env` and `.private` before updating. Use the new Online ZIP and run `sudo bash install.sh update`. Do not delete volumes. Optional MariaDB requires an additional image. The publisher reported successful MariaDB testing.
+
+### Docker Hub
+
+[Public Docker Hub repository](https://hub.docker.com/r/meerheimatliebe/blackice-sonora). The appropriate architecture is selected automatically. Prefer the version tag for reproducibility; `latest` may change.
+
+    docker pull meerheimatliebe/blackice-sonora:10.0.1
+    docker pull meerheimatliebe/blackice-sonora:latest
+
+The published Online installer still uses GHCR. Pulling from Docker Hub alone does not replace Compose configuration or initial setup.
 
 ### Registry verification
 
@@ -124,8 +143,8 @@ Pulling alone does not configure persistent storage or initial setup; use the in
 
 ## Release status / Freigabestatus
 
-The publisher reported successful image builds and a multiarch manifest for AMD64 and ARM64. The GHCR package is public. The earlier ARM64 universal preview passed license, integrity and HTTPS smoke checks. ARM64: Public Online installation, signature/license verification, SQLite setup, web login and library scan of four MP3/FLAC files in two albums succeeded (0 scan errors after restoring the music mount). Playback, AMD64 end-to-end testing and live MariaDB validation remain pending.
+The publisher reported successful image builds and a multiarch manifest for AMD64 and ARM64. The GHCR and Docker Hub images are published. The earlier ARM64 universal preview passed license, integrity and HTTPS smoke checks. ARM64: Public Online installation, signature/license verification, SQLite setup, web login and library scan of four MP3/FLAC files in two albums succeeded (0 scan errors after restoring the music mount). The publisher subsequently confirmed successful ARM64 playback, AMD64 functional testing and MariaDB testing in the Docker edition. Detailed logs for these additional tests were not supplied.
 
-Der Entwickler meldete erfolgreiche Builds und ein Multiarch-Manifest für AMD64 und ARM64. Das GHCR-Paket ist öffentlich. Ein früherer ARM64-Universal-Build bestand Lizenz-, Integritäts- und HTTPS-Smoke-Tests. ARM64: Öffentliche Online-Neuinstallation, Signatur- und Lizenzprüfung, SQLite-Einrichtung, Webanmeldung und Bibliotheksscan mit vier MP3/FLAC-Dateien in zwei Alben erfolgreich (0 Scanfehler nach Wiederherstellung des Musik-Mounts). Wiedergabe, AMD64-End-to-End-Test und Live-MariaDB stehen noch aus.
+Der Entwickler meldete erfolgreiche Builds und ein Multiarch-Manifest für AMD64 und ARM64. Die Images sind auf GHCR und Docker Hub veröffentlicht. Ein früherer ARM64-Universal-Build bestand Lizenz-, Integritäts- und HTTPS-Smoke-Tests. ARM64: Öffentliche Online-Neuinstallation, Signatur- und Lizenzprüfung, SQLite-Einrichtung, Webanmeldung und Bibliotheksscan mit vier MP3/FLAC-Dateien in zwei Alben erfolgreich (0 Scanfehler nach Wiederherstellung des Musik-Mounts). Der Entwickler bestätigte anschließend erfolgreiche ARM64-Wiedergabe, AMD64-Funktionstests und MariaDB-Tests der Docker-Edition. Detaillierte Protokolle dieser ergänzenden Tests liegen nicht vor.
 
 The integrated Docker license is shared across installations; individual server binding and per-user technical enforcement do not apply to the Docker edition. Private non-commercial use only. The standalone DEB edition still requires its own server-bound license. See [license terms](../COPYRIGHT-PROPRIETARY.txt).

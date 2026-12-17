@@ -12,3 +12,10 @@ PASS: DEB build; valid/missing/wrong-machine/expired/modified license tests; mod
 PASS: embedded trust anchors reject replacement keys, forged license and manifest; symlink and native binary tampering rejected.
 PASS: native RSA-4096 signature, files, offline license; native guard, state executable and PHP bridge under www-data; ZIP checksum verification.
 Release and license keys rotated. Earlier licenses must be reissued. New ZIP not independently inspected here; other integration tests above were not rerun in the reported terminal output.
+
+
+DOCKER EDITION 10.0.1 — publisher-reported results, 2026-12-17
+PASS: ARM64 public Online installation, offline license and RSA integrity, SQLite setup, web login, library scan (4 tracks, 2 albums, 0 errors after mount recovery), playback.
+PASS (publisher confirmation): AMD64 functional test and MariaDB test. Detailed logs for these additional tests were not supplied.
+PASS: GHCR and Docker Hub multiarch publication (AMD64 and ARM64); Docker Hub tags 10.0.1 and latest.
+OPEN: Original empty bind-mount root cause not isolated. These results do not replace the standalone DEB test limitations above.

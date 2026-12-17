@@ -4,6 +4,10 @@
 
 [Deutsch](#deutsch) · [English](#english)
 
+**Nur für die eigenständige DEB-Installation. Die Universal Docker Edition benötigt keine Lizenzanfrage.** [Docker-Anleitung](docs/DOCKER.md#deutsch)
+
+**Standalone DEB installation only. The Universal Docker Edition requires no license request.** [Docker guide](docs/DOCKER.md#english)
+
 ## Deutsch
 
 - Ausschließlich private, nichtkommerzielle Nutzung.

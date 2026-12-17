@@ -29,6 +29,23 @@ Die IP-Abfrage mit Enter für `127.0.0.1` bestätigen oder die tatsächliche pri
 
 Das Skript wählt AMD64/ARM64 automatisch aus, startet den Container, prüft die integrierte Lizenz und Integrität und gibt den einmaligen HTTPS-Einrichtungslink aus. Link vertraulich halten, SQLite und ein Administratorkonto einrichten, Musikdateien im Verzeichnis `music/` bereitstellen (für UID 33 lesbar) und den Scan in der Weboberfläche starten.
 
+### Musikdateien und Fehlerbehebung
+
+Das Host-Verzeichnis `music/` im entpackten Installationsverzeichnis ist als schreibgeschützter Bind-Mount unter `/srv/sonora/music` im Container eingebunden. Musik auf dem Host in `music/` kopieren, in Sonora exakt `/srv/sonora/music` als Musikquelle speichern. Dateien und Unterordner müssen für UID 33 lesbar bzw. durchsuchbar sein.
+
+Wenn die Dateien auf dem Host vorhanden sind, aber im Container fehlen oder der Scan `Native library operation failed` meldet, im Installationsverzeichnis prüfen:
+
+    find music -type f
+    sudo docker inspect BLACKICE-SONORA --format '{{json .Mounts}}'
+    sudo docker exec -u www-data BLACKICE-SONORA find /srv/sonora/music -type f
+
+Ist der Bind-Mount korrekt konfiguriert, aber leer, den Container ohne Löschen der Volumes neu erstellen:
+
+    sudo docker compose up -d --force-recreate --no-build
+    sudo docker exec -u www-data BLACKICE-SONORA find /srv/sonora/music -type f
+
+Danach den Bibliotheksscan erneut starten. Beim ARM64-Test war die Wiederherstellung nach erneutem Installer-Aufruf und Container-Neuerstellung erfolgreich; die ursprüngliche Ursache wurde nicht abschließend isoliert. Keine Datenvolumes löschen. Eine fehlende `.env` allein ist kein Nachweis eines Mount-Fehlers.
+
 ### Verwaltung (im Installationsverzeichnis)
 
     sudo bash install.sh status
@@ -68,6 +85,23 @@ At the IP prompt, press Enter for local-only `127.0.0.1`, or enter the Docker ho
 
 The installer selects AMD64 or ARM64, starts the container, verifies the embedded license and integrity, and prints the private one-time HTTPS setup link. Keep it confidential, select SQLite, create an administrator, place readable music files in `music/` (UID 33), then scan via the web interface.
 
+### Music files and troubleshooting
+
+The host `music/` directory inside the extracted installation directory is bind-mounted read-only at `/srv/sonora/music` in the container. Copy music into the host directory, then save exactly `/srv/sonora/music` as the music source in Sonora. Files and directories must be readable/traversable by UID 33.
+
+If files exist on the host but are missing inside the container, or scanning reports `Native library operation failed`, check from the installation directory:
+
+    find music -type f
+    sudo docker inspect BLACKICE-SONORA --format '{{json .Mounts}}'
+    sudo docker exec -u www-data BLACKICE-SONORA find /srv/sonora/music -type f
+
+If the configured bind mount is correct but empty, recreate the container without deleting volumes:
+
+    sudo docker compose up -d --force-recreate --no-build
+    sudo docker exec -u www-data BLACKICE-SONORA find /srv/sonora/music -type f
+
+Run the library scan again. The ARM64 test recovered after rerunning the installer and recreating the container; the original cause has not been conclusively isolated. Do not delete data volumes. A missing `.env` alone does not establish a mount failure.
+
 ### Administration (installation directory)
 
     sudo bash install.sh status
@@ -90,8 +124,8 @@ Pulling alone does not configure persistent storage or initial setup; use the in
 
 ## Release status / Freigabestatus
 
-The publisher reported successful image builds and a multiarch manifest for AMD64 and ARM64. The GHCR package is public. The earlier ARM64 universal preview passed license, integrity and HTTPS smoke checks. Full end-to-end testing of the final published images (setup, scan, playback, optional MariaDB) is not documented as complete.
+The publisher reported successful image builds and a multiarch manifest for AMD64 and ARM64. The GHCR package is public. The earlier ARM64 universal preview passed license, integrity and HTTPS smoke checks. ARM64: Public Online installation, signature/license verification, SQLite setup, web login and library scan of four MP3/FLAC files in two albums succeeded (0 scan errors after restoring the music mount). Playback, AMD64 end-to-end testing and live MariaDB validation remain pending.
 
-Der Entwickler meldete erfolgreiche Builds und ein Multiarch-Manifest für AMD64 und ARM64. Das GHCR-Paket ist öffentlich. Ein früherer ARM64-Universal-Build bestand Lizenz-, Integritäts- und HTTPS-Smoke-Tests. Abschließende Funktionstests der finalen veröffentlichten Images (Setup, Scan, Wiedergabe, optionale MariaDB) sind noch nicht vollständig dokumentiert.
+Der Entwickler meldete erfolgreiche Builds und ein Multiarch-Manifest für AMD64 und ARM64. Das GHCR-Paket ist öffentlich. Ein früherer ARM64-Universal-Build bestand Lizenz-, Integritäts- und HTTPS-Smoke-Tests. ARM64: Öffentliche Online-Neuinstallation, Signatur- und Lizenzprüfung, SQLite-Einrichtung, Webanmeldung und Bibliotheksscan mit vier MP3/FLAC-Dateien in zwei Alben erfolgreich (0 Scanfehler nach Wiederherstellung des Musik-Mounts). Wiedergabe, AMD64-End-to-End-Test und Live-MariaDB stehen noch aus.
 
 The integrated Docker license is shared across installations; individual server binding and per-user technical enforcement do not apply to the Docker edition. Private non-commercial use only. The standalone DEB edition still requires its own server-bound license. See [license terms](../COPYRIGHT-PROPRIETARY.txt).

@@ -209,7 +209,7 @@ Die produktive Architektur verbindet Apache/PHP mit kompilierten Go-Kernkomponen
 
 ## Release-Status
 
-Die Docker-Images sind öffentlich verfügbar; der Entwickler meldete erfolgreiche Builds und das Multiarch-Manifest. Die abschließenden Funktionstests der finalen Docker-Images sind noch nicht vollständig dokumentiert. Ein früherer ARM64-Universal-Build bestand die Lizenz-, Integritäts- und HTTPS-Smoke-Tests. Siehe [Docker-Anleitung](docs/DOCKER.md#release-status--freigabestatus).
+Die Docker-Images sind öffentlich verfügbar; der Entwickler meldete erfolgreiche Builds und das Multiarch-Manifest. ARM64: Öffentliche Online-Neuinstallation, Signatur- und Lizenzprüfung, SQLite-Einrichtung, Webanmeldung und Bibliotheksscan mit vier MP3/FLAC-Dateien in zwei Alben erfolgreich (0 Scanfehler nach Wiederherstellung des Musik-Mounts). Wiedergabe, AMD64-End-to-End-Test und Live-MariaDB stehen noch aus. Siehe [Docker-Anleitung](docs/DOCKER.md#release-status--freigabestatus).
 
 10.0.1 ist ein Hybrid-Wartungsrelease, keine abschließend produktiv zertifizierte Version. Paket-, Lizenz-, Integritäts-, SQLite-, Scanner- und Gateway-Integrationstests sind dokumentiert. Live-MariaDB, installierter Apache/systemd und Microsoft Edge wurden nicht abschließend geprüft. Das Go-Gateway ist experimentell und standardmäßig deaktiviert. Siehe [Testbericht](docs/TEST-RESULTS-PROTECTED.txt) und [Release-Hinweise](docs/DISTRIBUTION.md).
 

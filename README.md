@@ -209,7 +209,7 @@ The production architecture combines Apache/PHP with compiled Go core components
 
 ## Release status
 
-The Docker images are public; the publisher reported successful builds and a multiarch manifest. Complete end-to-end testing of the final Docker images is not yet documented. An earlier ARM64 universal preview passed license, integrity and HTTPS smoke checks. See the [Docker guide](docs/DOCKER.md#release-status--freigabestatus).
+The Docker images are public; the publisher reported successful builds and a multiarch manifest. ARM64: Public Online installation, signature/license verification, SQLite setup, web login and library scan of four MP3/FLAC files in two albums succeeded (0 scan errors after restoring the music mount). Playback, AMD64 end-to-end testing and live MariaDB validation remain pending. See the [Docker guide](docs/DOCKER.md#release-status--freigabestatus).
 
 10.0.1 is a hybrid maintenance release, not a fully production-certified version. Package, license, integrity, SQLite, scanner and gateway integration tests are documented. Live MariaDB, installed Apache/systemd and Microsoft Edge have not been fully validated. The Go gateway is experimental and disabled by default. See the [test report](docs/TEST-RESULTS-PROTECTED.txt) and [release notes](docs/DISTRIBUTION.md).
 

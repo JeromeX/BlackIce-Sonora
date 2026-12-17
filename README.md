@@ -16,6 +16,7 @@ Developed by **Malte Speck**
 ![PHP](https://img.shields.io/badge/PHP-Hybrid-777BB4?logo=php&logoColor=white)
 ![Linux](https://img.shields.io/badge/Linux-amd64%20%2F%20arm64-FCC624?logo=linux&logoColor=black)
 [![Docker](https://img.shields.io/badge/Docker-AMD64%20%2F%20ARM64-2496ED?logo=docker&logoColor=white)](https://github.com/users/JeromeX/packages/container/package/blackice-sonora)
+[![Docker Hub pulls](https://img.shields.io/docker/pulls/meerheimatliebe/blackice-sonora?logo=docker&label=Docker%20Hub%20pulls)](https://hub.docker.com/r/meerheimatliebe/blackice-sonora)
 ![SQLite](https://img.shields.io/badge/SQLite-supported-003B57?logo=sqlite)
 ![MariaDB](https://img.shields.io/badge/MariaDB-supported-003545?logo=mariadb)
 ![License](https://img.shields.io/badge/License-Closed%20Source-263244)
@@ -35,16 +36,20 @@ BlackIce Sonora is a self-hosted music server for personal music collections. It
 
 ## Universal Docker Edition
 
-**Now public on GitHub Container Registry: Linux AMD64 and ARM64.**
+**Now available on Docker Hub and GitHub Container Registry: Linux AMD64 and ARM64.**
 
 - One multiarch image, automatic architecture selection.
 - Integrated universal license for private, non-commercial use; no license request.
 - Prebuilt images, no local build.
 - Persistent storage, HTTPS and a one-time setup link via the installer.
 
+    docker pull meerheimatliebe/blackice-sonora:10.0.1
+
+Alternatively via GHCR:
+
     docker pull ghcr.io/jeromex/blackice-sonora:10.0.1-docker
 
-**[Docker installation guide](docs/DOCKER.md#english)** · [GHCR package](https://github.com/users/JeromeX/packages/container/package/blackice-sonora) · [Release downloads](../../releases/tag/v10.0.1)
+**[Docker installation guide](docs/DOCKER.md#english)** · [Docker Hub](https://hub.docker.com/r/meerheimatliebe/blackice-sonora) · [GHCR package](https://github.com/users/JeromeX/packages/container/package/blackice-sonora) · [Release downloads](../../releases/tag/v10.0.1)
 
 **[Download the Docker Online installer (BLACKICE-SONORA-Docker-10.0.1-Online.zip)](https://github.com/JeromeX/BlackIce-Sonora/releases/download/v10.0.1/BLACKICE-SONORA-Docker-10.0.1-Online.zip)** · [SHA-256 file](https://github.com/JeromeX/BlackIce-Sonora/releases/download/v10.0.1/BLACKICE-SONORA-Docker-10.0.1-Online.zip.sha256)
 
@@ -209,9 +214,9 @@ The production architecture combines Apache/PHP with compiled Go core components
 
 ## Release status
 
-The Docker images are public; the publisher reported successful builds and a multiarch manifest. ARM64: Public Online installation, signature/license verification, SQLite setup, web login and library scan of four MP3/FLAC files in two albums succeeded (0 scan errors after restoring the music mount). Playback, AMD64 end-to-end testing and live MariaDB validation remain pending. See the [Docker guide](docs/DOCKER.md#release-status--freigabestatus).
+The Docker images are public; the publisher reported successful builds and a multiarch manifest. ARM64: Public Online installation, signature/license verification, SQLite setup, web login and library scan of four MP3/FLAC files in two albums succeeded (0 scan errors after restoring the music mount). The publisher subsequently confirmed successful ARM64 playback, AMD64 functional testing and MariaDB testing in the Docker edition. Detailed logs for these additional tests were not supplied. See the [Docker guide](docs/DOCKER.md#release-status--freigabestatus).
 
-10.0.1 is a hybrid maintenance release, not a fully production-certified version. Package, license, integrity, SQLite, scanner and gateway integration tests are documented. Live MariaDB, installed Apache/systemd and Microsoft Edge have not been fully validated. The Go gateway is experimental and disabled by default. See the [test report](docs/TEST-RESULTS-PROTECTED.txt) and [release notes](docs/DISTRIBUTION.md).
+10.0.1 is a hybrid maintenance release, not a fully production-certified version. Package, license, integrity, SQLite, scanner and gateway integration tests are documented. For the standalone DEB installation, live MariaDB, installed Apache/systemd and Microsoft Edge have not been fully validated. The Go gateway is experimental and disabled by default. See the [test report](docs/TEST-RESULTS-PROTECTED.txt) and [release notes](docs/DISTRIBUTION.md).
 
 ## Support and licensing
 

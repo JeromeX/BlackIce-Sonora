@@ -46,7 +46,9 @@ BlackIce Sonora ist ein selbst gehosteter Musikserver für die persönliche Musi
 
 **[Docker-Installationsanleitung](docs/DOCKER.md#deutsch)** · [GHCR-Paket](https://github.com/users/JeromeX/packages/container/package/blackice-sonora) · [Release-Downloads](../../releases/tag/v10.0.1)
 
-Der Pull allein richtet keinen Container ein. Die Installations-ZIP wird separat in den Release-Downloads bereitgestellt.
+**[Docker-Online-Installer herunterladen (BLACKICE-SONORA-Docker-10.0.1-Online.zip)](https://github.com/JeromeX/BlackIce-Sonora/releases/download/v10.0.1/BLACKICE-SONORA-Docker-10.0.1-Online.zip)** · [SHA256-Datei](https://github.com/JeromeX/BlackIce-Sonora/releases/download/v10.0.1/BLACKICE-SONORA-Docker-10.0.1-Online.zip.sha256)
+
+Der Pull allein richtet keinen Container ein. Online-ZIP entpacken und im entpackten Verzeichnis `BLACKICE-SONORA-Docker` den Befehl `sudo bash install.sh` ausführen. Internetzugang ist erforderlich.
 
 ## Funktionen
 
@@ -217,7 +219,7 @@ Die Docker-Images sind öffentlich verfügbar; der Entwickler meldete erfolgreic
 
 **Nur für DEB:** **[Lizenzanfrage – Vorlage](LICENSE-REQUEST.md#deutsch)** · [Lizenz per E-Mail anfordern](mailto:support@meerheimatliebe.de?subject=BlackIce%20Sonora%20-%20Lizenzanfrage)
 
-**Lizenz anfordern:** [support@meerheimatliebe.de](mailto:support@meerheimatliebe.de?subject=BlackIce%20Sonora%20License%20Request) – bitte den Server-Fingerabdruck privat mitsenden.
+**DEB-Lizenz anfordern:** [support@meerheimatliebe.de](mailto:support@meerheimatliebe.de?subject=BlackIce%20Sonora%20License%20Request) – bitte den Server-Fingerabdruck privat mitsenden.
 
 Fehler können über [GitHub Issues](../../issues) gemeldet werden. Bitte Version, Betriebssystem und anonymisierte Fehlermeldungen angeben; keine Lizenzdateien, Schlüssel, Setup-Links oder Zugangsdaten veröffentlichen.
 

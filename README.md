@@ -46,7 +46,9 @@ BlackIce Sonora is a self-hosted music server for personal music collections. It
 
 **[Docker installation guide](docs/DOCKER.md#english)** · [GHCR package](https://github.com/users/JeromeX/packages/container/package/blackice-sonora) · [Release downloads](../../releases/tag/v10.0.1)
 
-Pulling alone does not configure a container. Installation ZIP files are provided separately as release assets.
+**[Download the Docker Online installer (BLACKICE-SONORA-Docker-10.0.1-Online.zip)](https://github.com/JeromeX/BlackIce-Sonora/releases/download/v10.0.1/BLACKICE-SONORA-Docker-10.0.1-Online.zip)** · [SHA-256 file](https://github.com/JeromeX/BlackIce-Sonora/releases/download/v10.0.1/BLACKICE-SONORA-Docker-10.0.1-Online.zip.sha256)
+
+Pulling alone does not configure a container. Extract the Online ZIP and run `sudo bash install.sh` from the extracted `BLACKICE-SONORA-Docker` directory. Internet access is required.
 
 ## Features
 

@@ -6,7 +6,7 @@
 
 ### Deine Musik. Dein Server. Deine Kontrolle.
 
-**10.0.2 · Security Update · Hybrid Protected Edition · Closed Source**
+**10.0.3 · Security Update · Hybrid Protected Edition · Closed Source**
 
 **Nur private Nutzung · DEB mit Einzellizenz · Docker mit Universallizenz**
 
@@ -20,7 +20,7 @@ Entwickelt von **Malte Speck**
 ![SQLite](https://img.shields.io/badge/SQLite-supported-003B57?logo=sqlite)
 ![MariaDB](https://img.shields.io/badge/MariaDB-supported-003545?logo=mariadb)
 ![License](https://img.shields.io/badge/License-Closed%20Source-263244)
-![Version](https://img.shields.io/badge/Version-10.0.2-0891b2)
+![Version](https://img.shields.io/badge/Version-10.0.3-0891b2)
 
 [English](README.md) · **Deutsch**
 
@@ -43,15 +43,15 @@ BlackIce Sonora ist ein selbst gehosteter Musikserver für die persönliche Musi
 - Vorgefertigte Images, kein lokaler Build.
 - Persistente Daten, HTTPS und einmaliger Einrichtungslink über den Installer.
 
-    docker pull meerheimatliebe/blackice-sonora:10.0.2
+    docker pull meerheimatliebe/blackice-sonora:10.0.3
 
 Alternativ über GHCR:
 
-    docker pull ghcr.io/jeromex/blackice-sonora:10.0.2-docker
+    docker pull ghcr.io/jeromex/blackice-sonora:10.0.3-docker
 
-**[Docker-Installationsanleitung](docs/DOCKER.md#deutsch)** · [Docker Hub](https://hub.docker.com/r/meerheimatliebe/blackice-sonora) · [GHCR-Paket](https://github.com/users/JeromeX/packages/container/package/blackice-sonora) · [Release-Downloads](https://github.com/JeromeX/BlackIce-Sonora/releases/tag/v10.0.2)
+**[Docker-Installationsanleitung](docs/DOCKER.md#deutsch)** · [Docker Hub](https://hub.docker.com/r/meerheimatliebe/blackice-sonora) · [GHCR-Paket](https://github.com/users/JeromeX/packages/container/package/blackice-sonora) · [Release-Downloads](https://github.com/JeromeX/BlackIce-Sonora/releases/tag/v10.0.3)
 
-**[Docker-Online-Installer herunterladen (BLACKICE-SONORA-Docker-10.0.2-Online.zip)](https://github.com/JeromeX/BlackIce-Sonora/releases/download/v10.0.2/BLACKICE-SONORA-Docker-10.0.2-Online.zip)** · [SHA256-Datei](https://github.com/JeromeX/BlackIce-Sonora/releases/download/v10.0.2/BLACKICE-SONORA-Docker-10.0.2-Online.zip.sha256)
+**[Docker-Online-Installer herunterladen (BLACKICE-SONORA-Docker-10.0.3-Online.zip)](https://github.com/JeromeX/BlackIce-Sonora/releases/download/v10.0.3/BLACKICE-SONORA-Docker-10.0.3-Online.zip)** · [SHA256-Datei](https://github.com/JeromeX/BlackIce-Sonora/releases/download/v10.0.3/BLACKICE-SONORA-Docker-10.0.3-Online.zip.sha256)
 
 Der Pull allein richtet keinen Container ein. Online-ZIP entpacken und im entpackten Verzeichnis `BLACKICE-SONORA-Docker` den Befehl `sudo bash install.sh` ausführen (Standard: GHCR). Für Docker Hub alternativ `sudo SONORA_REGISTRY=dockerhub bash install.sh` verwenden. Internetzugang ist erforderlich.
 
@@ -152,9 +152,9 @@ Die Paketabhängigkeiten umfassen Apache, PHP, MariaDB, SQLite-Bibliotheken, lib
 
 ### DEB (AMD64)
 
-> **Freigabehinweis:** 10.0.2 aktualisiert Build-Abhängigkeiten und verwendet die ursprünglichen Produktionssignaturschlüssel des veröffentlichten DEB-Releases 10.0.1. Gültige servergebundene Lizenzen für 10.0.1 bleiben auf demselben Server gültig. Der lokale Build meldete erfolgreiche Signatur-, Lizenz-, Manipulations- und www-data-Tests. Vor Updates immer sichern.
+> **Freigabehinweis:** 10.0.3 aktualisiert Build-Abhängigkeiten und verwendet die ursprünglichen Produktionssignaturschlüssel des veröffentlichten DEB-Releases 10.0.1. Gültige servergebundene Lizenzen für 10.0.1 bleiben auf demselben Server gültig. Der lokale Build meldete erfolgreiche Signatur-, Lizenz-, Manipulations- und www-data-Tests. Vor Updates immer sichern.
 
-1. [DEB-Distribution herunterladen](https://github.com/JeromeX/BlackIce-Sonora/releases/download/v10.0.2/BlackIce-Sonora-10.0.2-Protected-Distribution.zip) · [SHA256-Datei](https://github.com/JeromeX/BlackIce-Sonora/releases/download/v10.0.2/BlackIce-Sonora-10.0.2-Protected-Distribution.zip.sha256). Beide Dateien auf den Server übertragen.
+1. [DEB-Distribution herunterladen](https://github.com/JeromeX/BlackIce-Sonora/releases/download/v10.0.3/BlackIce-Sonora-10.0.3-Protected-Distribution.zip) · [SHA256-Datei](https://github.com/JeromeX/BlackIce-Sonora/releases/download/v10.0.3/BlackIce-Sonora-10.0.3-Protected-Distribution.zip.sha256). Beide Dateien auf den Server übertragen.
 2. Die ZIP-Datei prüfen und entpacken:
 
 ```bash
@@ -162,9 +162,9 @@ sudo -i
 apt update
 apt install -y unzip php-cli openssl
 cd /root
-printf '%s  %s\n' '79e68a4f02afdb2628fae6aa4755c12effa7970c1d860c6dfb076bb4aa380007' 'BlackIce-Sonora-10.0.2-Protected-Distribution.zip' | sha256sum -c -
-unzip BlackIce-Sonora-10.0.2-Protected-Distribution.zip
-cd BlackIce-Sonora-10.0.2
+printf '%s  %s\n' '990a58bab4a97413f6a99cb629ce027e956deab791c073fa248c84f035be5da7' 'BlackIce-Sonora-10.0.3-Protected-Distribution.zip' | sha256sum -c -
+unzip BlackIce-Sonora-10.0.3-Protected-Distribution.zip
+cd BlackIce-Sonora-10.0.3
 ```
 
 3. Bei einer Neuinstallation ohne gültige DEB-Lizenz Server-Fingerabdruck ermitteln und eine Lizenz bei Malte Speck per E-Mail an [support@meerheimatliebe.de](mailto:support@meerheimatliebe.de?subject=BlackIce%20Sonora%20License%20Request) anfordern. Den Fingerabdruck ausschließlich privat übermitteln.
@@ -214,11 +214,7 @@ Die produktive Architektur verbindet Apache/PHP mit kompilierten Go-Kernkomponen
 
 ## Release-Status
 
-**10.0.2:** Signierte AMD64- und ARM64-Builds, Lizenz-/Integritäts- und Schutztests sowie öffentliche GHCR-Pulls beider Architekturen waren erfolgreich. Docker Hub enthält 10.0.2 und `latest` mit identischem Multiarch-Manifest. Das signierte AMD64-DEB und der Online-Installer sind veröffentlicht. Vollständige erneute Wiedergabe-, MariaDB- und Upgrade-Funktionstests für 10.0.2 sind noch nicht dokumentiert.
-
-**10.0.1 (historisch):** ARM64-Online-Installation, Wiedergabe, Bibliotheksscan, AMD64-Funktionstest und MariaDB-Test wurden erfolgreich gemeldet. Siehe [Docker-Anleitung](docs/DOCKER.md#release-status--freigabestatus).
-
-10.0.2 ist ein Sicherheits- und Wartungsrelease, keine abschließend produktiv zertifizierte Version. Für die eigenständige DEB-Installation wurden Live-MariaDB, installierter Apache/systemd und Microsoft Edge nicht abschließend geprüft. Das Go-Gateway ist experimentell und standardmäßig deaktiviert. Siehe [Testbericht](docs/TEST-RESULTS-PROTECTED.txt), [Release-Hinweise](docs/DISTRIBUTION.md) und [Änderungen in 10.0.2](docs/RELEASE-v10.0.2.md).
+10.0.3: AMD64- und ARM64-Docker-Builds sowie automatische Release-Tests bestanden. Docker Scout meldete je Architektur 139 unterschiedliche CVE-IDs gegenüber 188 bei 10.0.2, keine neuen IDs; offene Befunde bleiben. Das signierte AMD64-DEB ist eine separate Distribution; die Docker-Scanergebnisse gelten nicht für das DEB-Hostsystem. Vor Updates sichern; keine vollständige Produktionszertifizierung.
 
 ## Support und Lizenz
 
@@ -241,3 +237,11 @@ Fehler können über [GitHub Issues](../../issues) gemeldet werden. Bitte Versio
 **Closed Source · Proprietary Software**
 
 </div>
+
+
+## Aktuelle Downloads
+
+- [BLACKICE-SONORA-Docker-10.0.3-Online.zip](https://github.com/JeromeX/BlackIce-Sonora/releases/download/v10.0.3/BLACKICE-SONORA-Docker-10.0.3-Online.zip) · [SHA256](https://github.com/JeromeX/BlackIce-Sonora/releases/download/v10.0.3/BLACKICE-SONORA-Docker-10.0.3-Online.zip.sha256)
+- [BLACKICE-SONORA-Docker-10.0.3-Offline.zip](https://github.com/JeromeX/BlackIce-Sonora/releases/download/v10.0.3/BLACKICE-SONORA-Docker-10.0.3-Offline.zip) · [SHA256](https://github.com/JeromeX/BlackIce-Sonora/releases/download/v10.0.3/BLACKICE-SONORA-Docker-10.0.3-Offline.zip.sha256)
+- [BlackIce-Sonora-10.0.3-Protected-Distribution.zip](https://github.com/JeromeX/BlackIce-Sonora/releases/download/v10.0.3/BlackIce-Sonora-10.0.3-Protected-Distribution.zip) · [SHA256](https://github.com/JeromeX/BlackIce-Sonora/releases/download/v10.0.3/BlackIce-Sonora-10.0.3-Protected-Distribution.zip.sha256)
+- [BLACKICE-SONORA-10.0.3-Security-Sources.zip](https://github.com/JeromeX/BlackIce-Sonora/releases/download/v10.0.3/BLACKICE-SONORA-10.0.3-Security-Sources.zip) · [SHA256](https://github.com/JeromeX/BlackIce-Sonora/releases/download/v10.0.3/BLACKICE-SONORA-10.0.3-Security-Sources.zip.sha256)

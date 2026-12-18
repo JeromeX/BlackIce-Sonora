@@ -1,11 +1,11 @@
-# BlackIce Sonora 10.0.2 — Universal Docker Edition
+# BlackIce Sonora 10.0.3 — Universal Docker Edition
 
-[Deutsch](#deutsch) · [English](#english) · [Docker Hub](https://hub.docker.com/r/meerheimatliebe/blackice-sonora) · [GitHub Container Registry](https://github.com/users/JeromeX/packages/container/package/blackice-sonora) · [Release v10.0.2](https://github.com/JeromeX/BlackIce-Sonora/releases/tag/v10.0.2)
+[Deutsch](#deutsch) · [English](#english) · [Docker Hub](https://hub.docker.com/r/meerheimatliebe/blackice-sonora) · [GitHub Container Registry](https://github.com/users/JeromeX/packages/container/package/blackice-sonora) · [Release v10.0.3](https://github.com/JeromeX/BlackIce-Sonora/releases/tag/v10.0.3)
 
 | | |
 | --- | --- |
-| GHCR | `ghcr.io/jeromex/blackice-sonora:10.0.2-docker` |
-| Docker Hub | `meerheimatliebe/blackice-sonora:10.0.2` / `latest` |
+| GHCR | `ghcr.io/jeromex/blackice-sonora:10.0.3-docker` |
+| Docker Hub | `meerheimatliebe/blackice-sonora:10.0.3` / `latest` |
 | Platforms | `linux/amd64`, `linux/arm64` |
 | Container | `BLACKICE-SONORA` |
 | HTTPS | TCP 8443 |
@@ -19,10 +19,10 @@ Linux AMD64 oder ARM64, laufende Docker Engine, Docker Compose v2 mit `--wait-ti
 
 ### Download und Installation
 
-Den veröffentlichten [Online-Installer](https://github.com/JeromeX/BlackIce-Sonora/releases/download/v10.0.2/BLACKICE-SONORA-Docker-10.0.2-Online.zip) und die [SHA256-Datei](https://github.com/JeromeX/BlackIce-Sonora/releases/download/v10.0.2/BLACKICE-SONORA-Docker-10.0.2-Online.zip.sha256) herunterladen. Internetzugang ist erforderlich. Im Download-Verzeichnis ausführen:
+Den veröffentlichten [Online-Installer](https://github.com/JeromeX/BlackIce-Sonora/releases/download/v10.0.3/BLACKICE-SONORA-Docker-10.0.3-Online.zip) und die [SHA256-Datei](https://github.com/JeromeX/BlackIce-Sonora/releases/download/v10.0.3/BLACKICE-SONORA-Docker-10.0.3-Online.zip.sha256) herunterladen. Internetzugang ist erforderlich. Im Download-Verzeichnis ausführen:
 
-    printf '%s  %s\n' 'de72de93a096456671c4802e7616ff3f102860dc3e4c4ebebbee2715aedf4d8d' 'BLACKICE-SONORA-Docker-10.0.2-Online.zip' | sha256sum -c -
-    unzip BLACKICE-SONORA-Docker-10.0.2-Online.zip
+    printf '%s  %s\n' '7055353bd07d9e192d9b410f46642b0ff09b7cf3c75ef9a0ce6bd268f6697395' 'BLACKICE-SONORA-Docker-10.0.3-Online.zip' | sha256sum -c -
+    unzip BLACKICE-SONORA-Docker-10.0.3-Online.zip
     cd BLACKICE-SONORA-Docker
     sudo bash install.sh
 
@@ -58,13 +58,13 @@ Die CA nur auf vertrauenswürdigen Geräten nach Prüfung importieren. Bei Fehle
     sudo docker compose ps
     sudo docker compose logs --tail 100 sonora
 
-Stoppen: `sudo bash install.sh stop`. Vor Updates Konfigurations- und Datenvolumes, Musikdateien, `.env` und `.private` sichern. Für das Online-Update von 10.0.1 die geprüfte 10.0.2-Online-ZIP separat entpacken und **nur die neue `install.sh`** in das bisherige Installationsverzeichnis kopieren. Dort `sudo bash install.sh update` ausführen. Der Installer verwendet die bisherige Registry, sichert `.env` vor dem Tagwechsel und behält die übrigen Einstellungen. `compose.yaml`, `.env`, `.private`, Musikverzeichnis und Datenvolumes nicht löschen. Für Offline-Installationen ist dieses Online-Update nicht geeignet. MariaDB ist optional; erfolgreiche MariaDB-Tests für 10.0.1 wurden gemeldet.
+Vor dem Update Datenbank, Datenvolumes, Konfiguration, Schlüssel und Musik sichern. Für ein Online-Update von 10.0.2 die neue Online-ZIP prüfen und separat entpacken. `install.sh`, `config-digest.py`, `release-public.pem`, `images.identity` und `images.identity.sig` gemeinsam in das bisherige Installationsverzeichnis kopieren. Dort `sudo bash install.sh update` ausführen. Für Offline-Installationen die neue Offline-ZIP verwenden und zusätzlich `images/`, `images.sha256` und `images.sha256.sig` gemeinsam übernehmen.
 
 ### Docker Hub
 
 [Öffentliches Docker-Hub-Repository](https://hub.docker.com/r/meerheimatliebe/blackice-sonora). Beide Architekturen werden automatisch ausgewählt. Für reproduzierbare Installationen den Versionstag verwenden; `latest` kann sich ändern.
 
-    docker pull meerheimatliebe/blackice-sonora:10.0.2
+    docker pull meerheimatliebe/blackice-sonora:10.0.3
     docker pull meerheimatliebe/blackice-sonora:latest
 
 Der Online-Installer verwendet standardmäßig GHCR. Für eine Neuinstallation über Docker Hub im entpackten Verzeichnis alternativ ausführen:
@@ -75,8 +75,8 @@ Ein Pull allein ersetzt weder die Compose-Konfiguration noch die Ersteinrichtung
 
 ### Registry direkt prüfen
 
-    docker manifest inspect ghcr.io/jeromex/blackice-sonora:10.0.2-docker
-    docker pull ghcr.io/jeromex/blackice-sonora:10.0.2-docker
+    docker manifest inspect ghcr.io/jeromex/blackice-sonora:10.0.3-docker
+    docker pull ghcr.io/jeromex/blackice-sonora:10.0.3-docker
 
 Der Pull allein richtet keine persistente Installation ein. Dafür den Installer verwenden.
 
@@ -88,10 +88,10 @@ Linux AMD64 or ARM64, running Docker Engine, Docker Compose v2 supporting `--wai
 
 ### Download and installation
 
-Download the published [Online installer](https://github.com/JeromeX/BlackIce-Sonora/releases/download/v10.0.2/BLACKICE-SONORA-Docker-10.0.2-Online.zip) and [SHA256 file](https://github.com/JeromeX/BlackIce-Sonora/releases/download/v10.0.2/BLACKICE-SONORA-Docker-10.0.2-Online.zip.sha256). Internet access is required. Run from the download directory:
+Download the published [Online installer](https://github.com/JeromeX/BlackIce-Sonora/releases/download/v10.0.3/BLACKICE-SONORA-Docker-10.0.3-Online.zip) and [SHA256 file](https://github.com/JeromeX/BlackIce-Sonora/releases/download/v10.0.3/BLACKICE-SONORA-Docker-10.0.3-Online.zip.sha256). Internet access is required. Run from the download directory:
 
-    printf '%s  %s\n' 'de72de93a096456671c4802e7616ff3f102860dc3e4c4ebebbee2715aedf4d8d' 'BLACKICE-SONORA-Docker-10.0.2-Online.zip' | sha256sum -c -
-    unzip BLACKICE-SONORA-Docker-10.0.2-Online.zip
+    printf '%s  %s\n' '7055353bd07d9e192d9b410f46642b0ff09b7cf3c75ef9a0ce6bd268f6697395' 'BLACKICE-SONORA-Docker-10.0.3-Online.zip' | sha256sum -c -
+    unzip BLACKICE-SONORA-Docker-10.0.3-Online.zip
     cd BLACKICE-SONORA-Docker
     sudo bash install.sh
 
@@ -127,13 +127,13 @@ Verify the CA before trusting it on your client. For troubleshooting:
     sudo docker compose ps
     sudo docker compose logs --tail 100 sonora
 
-Stop with `sudo bash install.sh stop`. Back up configuration/data volumes, music, `.env` and `.private` before updating. For an Online upgrade from 10.0.1, extract the verified 10.0.2 Online ZIP separately and copy **only the new `install.sh`** into the existing installation directory. Run `sudo bash install.sh update` there. The installer retains the existing registry, backs up `.env` before changing the tag, and preserves other settings. Do not delete `compose.yaml`, `.env`, `.private`, music or volumes. This Online upgrade does not support prior Offline installations. MariaDB is optional; successful MariaDB testing was reported for 10.0.1.
+Back up the database, volumes, configuration, keys and music before updating. For an online upgrade from 10.0.2, verify and extract the new Online ZIP separately. Copy `install.sh`, `config-digest.py`, `release-public.pem`, `images.identity` and `images.identity.sig` together into the existing installation directory. Run `sudo bash install.sh update` there. For offline installations use the Offline ZIP and also copy `images/`, `images.sha256` and `images.sha256.sig` together.
 
 ### Docker Hub
 
 [Public Docker Hub repository](https://hub.docker.com/r/meerheimatliebe/blackice-sonora). The appropriate architecture is selected automatically. Prefer the version tag for reproducibility; `latest` may change.
 
-    docker pull meerheimatliebe/blackice-sonora:10.0.2
+    docker pull meerheimatliebe/blackice-sonora:10.0.3
     docker pull meerheimatliebe/blackice-sonora:latest
 
 The Online installer uses GHCR by default. For a new installation from Docker Hub, run this instead in the extracted directory:
@@ -144,19 +144,15 @@ Pulling alone does not replace Compose configuration or initial setup.
 
 ### Registry verification
 
-    docker manifest inspect ghcr.io/jeromex/blackice-sonora:10.0.2-docker
-    docker pull ghcr.io/jeromex/blackice-sonora:10.0.2-docker
+    docker manifest inspect ghcr.io/jeromex/blackice-sonora:10.0.3-docker
+    docker pull ghcr.io/jeromex/blackice-sonora:10.0.3-docker
 
 Pulling alone does not configure persistent storage or initial setup; use the installer.
 
 ## Release status / Freigabestatus
 
-**10.0.2:** Owner-reported native signed AMD64 and ARM64 builds, protection tests and anonymous GHCR pulls passed. Docker Hub 10.0.2 and latest were published; the registry manifest digest matches GHCR: `sha256:6f801c965430ed3569f42efca21fb6561839a69ad2e878523806c4a414158376`. Full playback, MariaDB and upgrade regression tests for 10.0.2 are not yet documented. The Offline ZIP is not a published release asset.
+10.0.3: AMD64 and ARM64 Docker builds and automated release checks passed. Docker Scout reported 139 unique CVE IDs per architecture versus 188 for 10.0.2, with no newly reported IDs; open findings remain. The signed AMD64 DEB is a separate distribution and these Docker scan results do not apply to a DEB host. Back up before upgrades; full production compatibility is not certified.
 
-**10.0.1 (historical):** Public ARM64 Online installation, signature/license verification, SQLite setup, web login, library scan (four tracks, two albums), playback, AMD64 functional and MariaDB tests were reported successful.
+10.0.3: AMD64- und ARM64-Docker-Builds sowie automatische Release-Tests bestanden. Docker Scout meldete je Architektur 139 unterschiedliche CVE-IDs gegenüber 188 bei 10.0.2, keine neuen IDs; offene Befunde bleiben. Das signierte AMD64-DEB ist eine separate Distribution; die Docker-Scanergebnisse gelten nicht für das DEB-Hostsystem. Vor Updates sichern; keine vollständige Produktionszertifizierung.
 
-**10.0.2:** Native signierte AMD64- und ARM64-Builds, Schutztests und anonyme GHCR-Pulls verliefen laut Entwickler erfolgreich. Docker Hub 10.0.2 und latest wurden veröffentlicht; der Manifest-Digest stimmt mit GHCR überein. Vollständige Wiedergabe-, MariaDB- und Upgrade-Regressionstests für 10.0.2 sind noch nicht dokumentiert. Die Offline-ZIP ist kein öffentliches Release-Asset.
-
-**10.0.1 (historisch):** ARM64-Online-Neuinstallation, Signatur-/Lizenzprüfung, SQLite, Anmeldung, Bibliotheksscan (vier Titel, zwei Alben), Wiedergabe, AMD64-Funktionstest und MariaDB-Test wurden erfolgreich gemeldet.
-
-The integrated Docker license is shared across installations; individual server binding and per-user technical enforcement do not apply to the Docker edition. Private non-commercial use only. The standalone DEB edition still requires its own server-bound license. See [license terms](../COPYRIGHT-PROPRIETARY.txt).
+Private non-commercial use; Docker has an integrated universal license, DEB requires a server-bound license.

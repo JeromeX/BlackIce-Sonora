@@ -1,4 +1,4 @@
-BlackIce Sonora 10.0.1 — current build tests
+BlackIce Sonora 10.0.1 — historical build tests
 PASS: signed Linux amd64 DEB build; PHP/JavaScript syntax checks.
 PASS: native-scan-probe.py; native-scanner.py; native-reset.py; protection.py (license and tamper rejection; package signature).
 PASS: native-media.py including incremental82.py and scan-live.py on an extracted signed package with isolated worker guard bypass; protection verified separately. Real FFprobe reads, 30 initial reads, unchanged scan with zero re-probes, add/change/delete, cancellation and resumption, 90-track live scan, rebuild preserves manual metadata/favorites, unavailable root preserves index.
@@ -19,3 +19,13 @@ PASS: ARM64 public Online installation, offline license and RSA integrity, SQLit
 PASS (publisher confirmation): AMD64 functional test and MariaDB test. Detailed logs for these additional tests were not supplied.
 PASS: GHCR and Docker Hub multiarch publication (AMD64 and ARM64); Docker Hub tags 10.0.1 and latest.
 OPEN: Original empty bind-mount root cause not isolated. These results do not replace the standalone DEB test limitations above.
+
+
+SECURITY UPDATE 10.0.2 — publisher-reported build and publication, 2026-12-18
+PASS: Go 1.27.5 builder; signed AMD64 DEB and native AMD64/ARM64 Docker builds.
+PASS: valid/missing/wrong-machine/expired/modified license tests; modified JS and manifest rejected; no private keys in DEB; JS symbols mangled.
+PASS: embedded trust anchors reject replacement keys, forged license and manifest; symlink and native binary tampering rejected; native guard, state executable and PHP bridge under www-data.
+PASS: DEB 10.0.1 production signing keys reused; identical Docker trust anchors and public-only image context.
+PASS: anonymous GHCR pulls for both platforms and platform-manifest matching; Docker Hub 10.0.2 and latest published with the same index digest sha256:6f801c965430ed3569f42efca21fb6561839a69ad2e878523806c4a414158376.
+PASS: Online installer and DEB ZIP checksum verification on owner host; both ZIPs and both checksum files uploaded to public GitHub release v10.0.2.
+OPEN: Full playback, MariaDB and upgrade regression tests of 10.0.2 not yet documented; standalone installed Apache/systemd and Edge validation remain open. Offline ZIP not published.

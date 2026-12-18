@@ -1,2 +1,2 @@
-d3afbcde3cd1a0833e64beae301b692bd11d8210feccfa0f04291c6b8ca0c175  BlackIce-Sonora-10.0.1-Protected-Distribution.zip
-5f400d5e71495f1f50ea3742391f63ea11202659e9de953937a2fa108a70ca46  BLACKICE-SONORA-Docker-10.0.1-Online.zip
+79e68a4f02afdb2628fae6aa4755c12effa7970c1d860c6dfb076bb4aa380007  BlackIce-Sonora-10.0.2-Protected-Distribution.zip
+de72de93a096456671c4802e7616ff3f102860dc3e4c4ebebbee2715aedf4d8d  BLACKICE-SONORA-Docker-10.0.2-Online.zip

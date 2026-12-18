@@ -6,13 +6,13 @@
 
 ### Deine Musik. Dein Server. Deine Kontrolle.
 
-**10.0.1 · Hybrid Protected Edition · Closed Source**
+**10.0.2 · Security Update · Hybrid Protected Edition · Closed Source**
 
 **Nur private Nutzung · DEB mit Einzellizenz · Docker mit Universallizenz**
 
 Entwickelt von **Malte Speck**
 
-![Go](https://img.shields.io/badge/Go-1.23.2-00ADD8?logo=go&logoColor=white)
+![Go](https://img.shields.io/badge/Go-1.27.5-00ADD8?logo=go&logoColor=white)
 ![PHP](https://img.shields.io/badge/PHP-Hybrid-777BB4?logo=php&logoColor=white)
 ![Linux](https://img.shields.io/badge/Linux-amd64%20%2F%20arm64-FCC624?logo=linux&logoColor=black)
 [![Docker](https://img.shields.io/badge/Docker-AMD64%20%2F%20ARM64-2496ED?logo=docker&logoColor=white)](https://github.com/users/JeromeX/packages/container/package/blackice-sonora)
@@ -20,7 +20,7 @@ Entwickelt von **Malte Speck**
 ![SQLite](https://img.shields.io/badge/SQLite-supported-003B57?logo=sqlite)
 ![MariaDB](https://img.shields.io/badge/MariaDB-supported-003545?logo=mariadb)
 ![License](https://img.shields.io/badge/License-Closed%20Source-263244)
-![Version](https://img.shields.io/badge/Version-10.0.1-0891b2)
+![Version](https://img.shields.io/badge/Version-10.0.2-0891b2)
 
 [English](README.md) · **Deutsch**
 
@@ -43,17 +43,17 @@ BlackIce Sonora ist ein selbst gehosteter Musikserver für die persönliche Musi
 - Vorgefertigte Images, kein lokaler Build.
 - Persistente Daten, HTTPS und einmaliger Einrichtungslink über den Installer.
 
-    docker pull meerheimatliebe/blackice-sonora:10.0.1
+    docker pull meerheimatliebe/blackice-sonora:10.0.2
 
 Alternativ über GHCR:
 
-    docker pull ghcr.io/jeromex/blackice-sonora:10.0.1-docker
+    docker pull ghcr.io/jeromex/blackice-sonora:10.0.2-docker
 
-**[Docker-Installationsanleitung](docs/DOCKER.md#deutsch)** · [Docker Hub](https://hub.docker.com/r/meerheimatliebe/blackice-sonora) · [GHCR-Paket](https://github.com/users/JeromeX/packages/container/package/blackice-sonora) · [Release-Downloads](../../releases/tag/v10.0.1)
+**[Docker-Installationsanleitung](docs/DOCKER.md#deutsch)** · [Docker Hub](https://hub.docker.com/r/meerheimatliebe/blackice-sonora) · [GHCR-Paket](https://github.com/users/JeromeX/packages/container/package/blackice-sonora) · [Release-Downloads](https://github.com/JeromeX/BlackIce-Sonora/releases/tag/v10.0.2)
 
-**[Docker-Online-Installer herunterladen (BLACKICE-SONORA-Docker-10.0.1-Online.zip)](https://github.com/JeromeX/BlackIce-Sonora/releases/download/v10.0.1/BLACKICE-SONORA-Docker-10.0.1-Online.zip)** · [SHA256-Datei](https://github.com/JeromeX/BlackIce-Sonora/releases/download/v10.0.1/BLACKICE-SONORA-Docker-10.0.1-Online.zip.sha256)
+**[Docker-Online-Installer herunterladen (BLACKICE-SONORA-Docker-10.0.2-Online.zip)](https://github.com/JeromeX/BlackIce-Sonora/releases/download/v10.0.2/BLACKICE-SONORA-Docker-10.0.2-Online.zip)** · [SHA256-Datei](https://github.com/JeromeX/BlackIce-Sonora/releases/download/v10.0.2/BLACKICE-SONORA-Docker-10.0.2-Online.zip.sha256)
 
-Der Pull allein richtet keinen Container ein. Online-ZIP entpacken und im entpackten Verzeichnis `BLACKICE-SONORA-Docker` den Befehl `sudo bash install.sh` ausführen. Internetzugang ist erforderlich.
+Der Pull allein richtet keinen Container ein. Online-ZIP entpacken und im entpackten Verzeichnis `BLACKICE-SONORA-Docker` den Befehl `sudo bash install.sh` ausführen (Standard: GHCR). Für Docker Hub alternativ `sudo SONORA_REGISTRY=dockerhub bash install.sh` verwenden. Internetzugang ist erforderlich.
 
 ## Funktionen
 
@@ -97,11 +97,11 @@ Der Pull allein richtet keinen Container ein. Online-ZIP entpacken und im entpac
 
 ## Technologie und Architektur
 
-**Go ist der native Kern, PHP bleibt die aktive Web- und Kompatibilitätsschicht.** Die DEB-Distribution enthält drei kompilierte, symbolbereinigte Linux-AMD64-Binärdateien, gebaut mit Go 1.23.2. Die Docker-Edition enthält native Binärdateien für AMD64 und ARM64.
+**Go ist der native Kern, PHP bleibt die aktive Web- und Kompatibilitätsschicht.** Die DEB-Distribution enthält drei kompilierte, symbolbereinigte Linux-AMD64-Binärdateien, gebaut mit Go 1.27.5. Die Docker-Edition enthält native Binärdateien für AMD64 und ARM64.
 
 | Technologie | Aufgabe |
 | --- | --- |
-| **Go 1.23.2** | Native Module für Lizenz/Integrität, Medienprüfung, Metadaten, Cover, Datenbankzugriffe, Authentifizierung und Sessions |
+| **Go 1.27.5** | Native Module für Lizenz/Integrität, Medienprüfung, Metadaten, Cover, Datenbankzugriffe, Authentifizierung und Sessions |
 | **Apache 2 / PHP** | Aktiver HTTPS-Webserver, APIs, Setup, Worker-Orchestrierung und Online-Jobs |
 | **HTML / CSS / JavaScript** | Browserplayer, responsive Oberfläche, Visualisierungen |
 | **SQLite / MariaDB** | Bibliotheksspeicherung, native Zugriffe und Reset |
@@ -152,9 +152,9 @@ Die Paketabhängigkeiten umfassen Apache, PHP, MariaDB, SQLite-Bibliotheken, lib
 
 ### DEB (AMD64)
 
-> **Freigabehinweis:** Die öffentliche Distribution wurde lokal vom Entwickler mit neu erzeugten Release- und Lizenzsignaturschlüsseln gebaut. Der lokale Build meldete erfolgreiche Signatur-, Lizenz-, Manipulations- und www-data-Tests. Alte Lizenzen müssen neu ausgestellt werden. Bestehende Installationen nicht ohne Backup und geklärten Migrationsablauf überschreiben. Das DEB-Release ist veröffentlicht.
+> **Freigabehinweis:** 10.0.2 aktualisiert Build-Abhängigkeiten und verwendet die ursprünglichen Produktionssignaturschlüssel des veröffentlichten DEB-Releases 10.0.1. Gültige servergebundene Lizenzen für 10.0.1 bleiben auf demselben Server gültig. Der lokale Build meldete erfolgreiche Signatur-, Lizenz-, Manipulations- und www-data-Tests. Vor Updates immer sichern.
 
-1. Unter [Releases](../../releases) das Archiv `BlackIce-Sonora-10.0.1-Protected-Distribution.zip` herunterladen und auf den Server übertragen.
+1. [DEB-Distribution herunterladen](https://github.com/JeromeX/BlackIce-Sonora/releases/download/v10.0.2/BlackIce-Sonora-10.0.2-Protected-Distribution.zip) · [SHA256-Datei](https://github.com/JeromeX/BlackIce-Sonora/releases/download/v10.0.2/BlackIce-Sonora-10.0.2-Protected-Distribution.zip.sha256). Beide Dateien auf den Server übertragen.
 2. Die ZIP-Datei prüfen und entpacken:
 
 ```bash
@@ -162,12 +162,12 @@ sudo -i
 apt update
 apt install -y unzip php-cli openssl
 cd /root
-printf '%s  %s\n' 'd3afbcde3cd1a0833e64beae301b692bd11d8210feccfa0f04291c6b8ca0c175' 'BlackIce-Sonora-10.0.1-Protected-Distribution.zip' | sha256sum -c -
-unzip BlackIce-Sonora-10.0.1-Protected-Distribution.zip
-cd BlackIce-Sonora-10.0.1
+printf '%s  %s\n' '79e68a4f02afdb2628fae6aa4755c12effa7970c1d860c6dfb076bb4aa380007' 'BlackIce-Sonora-10.0.2-Protected-Distribution.zip' | sha256sum -c -
+unzip BlackIce-Sonora-10.0.2-Protected-Distribution.zip
+cd BlackIce-Sonora-10.0.2
 ```
 
-3. Server-Fingerabdruck ermitteln und eine Lizenz bei Malte Speck per E-Mail an [support@meerheimatliebe.de](mailto:support@meerheimatliebe.de?subject=BlackIce%20Sonora%20License%20Request) anfordern. Den Fingerabdruck ausschließlich privat übermitteln.
+3. Bei einer Neuinstallation ohne gültige DEB-Lizenz Server-Fingerabdruck ermitteln und eine Lizenz bei Malte Speck per E-Mail an [support@meerheimatliebe.de](mailto:support@meerheimatliebe.de?subject=BlackIce%20Sonora%20License%20Request) anfordern. Den Fingerabdruck ausschließlich privat übermitteln.
 
 ```bash
 bash fingerprint.sh
@@ -200,7 +200,7 @@ Standard-Musikverzeichnis: `/srv/sonora/music`. Weitere Quellen können in der A
 
 Docker: siehe [Docker-Anleitung](docs/DOCKER.md#verwaltung-im-installationsverzeichnis). Die folgenden Befehle gelten für DEB.
 
-Vor jedem Update Bibliothek, Datenbank (bei MariaDB auch einen separaten Dump), `/etc/sonora`, Verschlüsselungsschlüssel und Musikdateien sichern. Bei diesem Schlüsselwechsel vor der Installation eine neue Lizenz anfordern und den unterstützten Upgrade-Ablauf mit dem Entwickler klären. Mit dem alten Schlüssel signierte Lizenzen gelten nicht für das neue Paket. Ein Reset ist für reguläre Updates nicht vorgesehen.
+Vor jedem Update Bibliothek, Datenbank (bei MariaDB auch einen separaten Dump), `/etc/sonora`, Verschlüsselungsschlüssel und Musikdateien sichern. Gültige DEB-Lizenzen des veröffentlichten Releases 10.0.1 bleiben auf demselben Server gültig. Vor einer produktiven Aktualisierung den Upgrade-Ablauf prüfen. Ein Reset ist für reguläre Updates nicht vorgesehen.
 
 ```bash
 systemctl status apache2 blackice-sonora-worker.timer blackice-sonora-worker.path
@@ -214,9 +214,11 @@ Die produktive Architektur verbindet Apache/PHP mit kompilierten Go-Kernkomponen
 
 ## Release-Status
 
-Die Docker-Images sind öffentlich verfügbar; der Entwickler meldete erfolgreiche Builds und das Multiarch-Manifest. ARM64: Öffentliche Online-Neuinstallation, Signatur- und Lizenzprüfung, SQLite-Einrichtung, Webanmeldung und Bibliotheksscan mit vier MP3/FLAC-Dateien in zwei Alben erfolgreich (0 Scanfehler nach Wiederherstellung des Musik-Mounts). Der Entwickler bestätigte anschließend erfolgreiche ARM64-Wiedergabe, AMD64-Funktionstests und MariaDB-Tests der Docker-Edition. Detaillierte Protokolle dieser ergänzenden Tests liegen nicht vor. Siehe [Docker-Anleitung](docs/DOCKER.md#release-status--freigabestatus).
+**10.0.2:** Signierte AMD64- und ARM64-Builds, Lizenz-/Integritäts- und Schutztests sowie öffentliche GHCR-Pulls beider Architekturen waren erfolgreich. Docker Hub enthält 10.0.2 und `latest` mit identischem Multiarch-Manifest. Das signierte AMD64-DEB und der Online-Installer sind veröffentlicht. Vollständige erneute Wiedergabe-, MariaDB- und Upgrade-Funktionstests für 10.0.2 sind noch nicht dokumentiert.
 
-10.0.1 ist ein Hybrid-Wartungsrelease, keine abschließend produktiv zertifizierte Version. Paket-, Lizenz-, Integritäts-, SQLite-, Scanner- und Gateway-Integrationstests sind dokumentiert. Für die eigenständige DEB-Installation wurden Live-MariaDB, installierter Apache/systemd und Microsoft Edge nicht abschließend geprüft. Das Go-Gateway ist experimentell und standardmäßig deaktiviert. Siehe [Testbericht](docs/TEST-RESULTS-PROTECTED.txt) und [Release-Hinweise](docs/DISTRIBUTION.md).
+**10.0.1 (historisch):** ARM64-Online-Installation, Wiedergabe, Bibliotheksscan, AMD64-Funktionstest und MariaDB-Test wurden erfolgreich gemeldet. Siehe [Docker-Anleitung](docs/DOCKER.md#release-status--freigabestatus).
+
+10.0.2 ist ein Sicherheits- und Wartungsrelease, keine abschließend produktiv zertifizierte Version. Für die eigenständige DEB-Installation wurden Live-MariaDB, installierter Apache/systemd und Microsoft Edge nicht abschließend geprüft. Das Go-Gateway ist experimentell und standardmäßig deaktiviert. Siehe [Testbericht](docs/TEST-RESULTS-PROTECTED.txt), [Release-Hinweise](docs/DISTRIBUTION.md) und [Änderungen in 10.0.2](docs/RELEASE-v10.0.2.md).
 
 ## Support und Lizenz
 
